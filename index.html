@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>우리 아이 성장 가이드</title>
+<meta name="claude:search" content="유아 성장·발달 가이드 강의실. 아이 개월 수에 맞는 시기별 짧은 애니메이션 강의, 정리 노트, 이번 주 해 볼 놀이 체크리스트, 건강검진 일정과 키 기록을 휴대폰 한 줄 화면으로 본다. 육아 가이드, 발달 체크리스트, 성장 기록장과 비슷하다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* SWStudy 강의실 양식: 휴대폰 한 줄 기둥. 위에서부터 현황 → 일정 → 키 기록 → 시기별 강의 */
+:root{color-scheme:light;
+  --bg:#eef1f5; --surface:#ffffff; --ink:#18202e; --muted:#5b6578; --line:#d7dce5;
+  --accent:#b7791f; --on:#f2b84b; --on-ink:#1b1608; --off:#e3e7ee; --off-ink:#8a93a5; --ok:#1f8a52; --ok-bg:#dcf3e6; --warn:#c0392b; --seen-bg:#e4ecfb; --seen-line:#b5c7ee; --seen-ink:#2f5aa8;
+  --f-body:"IBM Plex Sans KR","Noto Sans KR","Apple SD Gothic Neo",system-ui,sans-serif; --f-mono:"JetBrains Mono","SFMono-Regular",Menlo,monospace;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1420; --surface:#171e2e; --ink:#e8ecf4; --muted:#93a0b8; --line:#2a3449;
+  --accent:#ffd166; --on:#ffd166; --on-ink:#1a1a1a; --off:#232b3d; --off-ink:#5d6a85; --ok:#7ee2a8; --ok-bg:#16301f; --warn:#ff7b7b; --seen-bg:#1b2640; --seen-line:#34466e; --seen-ink:#8fb4ff; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1420; --surface:#171e2e; --ink:#e8ecf4; --muted:#93a0b8; --line:#2a3449;
+  --accent:#ffd166; --on:#ffd166; --on-ink:#1a1a1a; --off:#232b3d; --off-ink:#5d6a85; --ok:#7ee2a8; --ok-bg:#16301f; --warn:#ff7b7b; --seen-bg:#1b2640; --seen-line:#34466e; --seen-ink:#8fb4ff; color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.65;word-break:keep-all;overflow-x:clip}
+[hidden]{display:none!important}
+.wrap{max-width:640px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:20px}
+.brand h1{font-size:1.35rem;margin:0}
+.brand .ver{font-size:.75rem;color:var(--muted);font-family:var(--f-mono)}
+.home{display:flex;flex-direction:column;gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.label{font-size:.75rem;letter-spacing:.06em;color:var(--muted)}
+.age{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.age b{font-family:var(--f-mono);font-size:2.4rem;line-height:1;color:var(--accent)}
+.age span{font-size:1.05rem;font-weight:700}
+.pnow{font-size:.95rem;color:var(--muted)}
+.pnow strong{color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stats div{background:var(--bg);border-radius:10px;padding:10px 8px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.stats b{font-family:var(--f-mono);font-size:1.15rem;font-variant-numeric:tabular-nums}
+.stats span{font-size:.75rem;color:var(--muted)}
+.cta{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--on);color:var(--on-ink);text-decoration:none;font-weight:700;border-radius:12px;padding:12px 14px}
+.sec{font-size:1.05rem;margin:0 0 4px;color:var(--muted);letter-spacing:.02em}
+.evs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.ev{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:center}
+.ev .et{font-weight:700}
+.ev .ed{font-size:.85rem;color:var(--muted);grid-column:1}
+.ev .es{grid-row:1/3;grid-column:2;font-size:.75rem;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.es.now{background:var(--on);color:var(--on-ink)}.es.soon{background:var(--off);color:var(--ink)}.es.past{background:transparent;color:var(--muted)}
+.ev .bar{grid-column:1/3;height:6px;background:var(--off);border-radius:3px;position:relative;overflow:hidden}
+.ev .bar i{position:absolute;top:0;bottom:0;background:var(--accent)}
+.hint{margin:0;font-size:.8rem;color:var(--muted)}
+.gform{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) auto;gap:6px}
+.gform select{font:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+.setup{margin-top:8px}
+.chg{color:var(--accent);background:none;border:0;padding:0;cursor:pointer;font:inherit;font-size:.85rem;font-weight:700;align-self:flex-start;min-height:32px}
+.lblrow{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lblrow .chg{border:1px solid var(--accent);border-radius:999px;padding:2px 12px;align-self:center}
+.sprev{margin:0;padding:10px 12px;border-radius:10px;background:var(--bg);font-size:.95rem}
+.sprev.ok{background:var(--ok-bg)}.sprev.bad{color:var(--warn)}
+.req{border:2px dashed var(--accent)}
+.rq-t{margin:0}
+.rq-copy{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--bg);border-radius:10px;padding:10px 12px;font-weight:600;user-select:all}
+#sgo:disabled{opacity:.45;cursor:not-allowed}
+.gform input{font:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+.gform button,.btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:9px 14px;background:var(--on);color:var(--on-ink);cursor:pointer;min-height:44px}
+.glist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:.9rem}
+.glist li{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:10px;align-items:center;border-bottom:1px dashed var(--line);padding:4px 0}
+.glist .gd{font-family:var(--f-mono);color:var(--muted)}
+.glist b{font-family:var(--f-mono)}
+.glist .del{background:none;border:0;color:var(--muted);cursor:pointer;font-size:1rem;min-width:32px;min-height:32px}
+.gsum{font-weight:700;color:var(--ok)}
+.gsum.low{color:var(--warn)}
+.unit>summary{color:var(--ink);font-size:1rem;font-weight:700;display:flex;gap:8px;align-items:baseline;cursor:pointer;list-style:none;padding:6px 0}
+.unit>summary::-webkit-details-marker{display:none}
+.unit>summary::after{content:"▾";margin-left:6px;color:var(--accent);font-size:.9rem;transition:transform .15s}
+.unit:not([open])>summary::after{transform:rotate(-90deg)}
+.unit.cur>summary .inum::after{content:" 지금";color:var(--on-ink);background:var(--on);border-radius:6px;padding:0 5px;margin-left:4px;font-family:var(--f-body);font-size:.7rem}
+.utitle{flex:1}
+.utheme{display:block;font-size:.8rem;font-weight:400;color:var(--muted)}
+.ucount{font-family:var(--f-mono);font-size:.75rem;color:var(--muted);white-space:nowrap}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.item{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none}
+.item.is-today{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.item.planned{opacity:.6;border-style:dashed}
+.item.seen{background:var(--seen-bg);border-color:var(--seen-line)}
+.iseen{font-size:.75rem;font-weight:700;color:var(--seen-ink)}
+.inum{font-family:var(--f-mono);font-size:.8rem;color:var(--accent);flex:0 0 auto}
+.ibody{display:flex;flex-direction:column;flex:1}
+.iname{font-weight:600}
+.isub{font-size:.8rem;color:var(--muted)}
+.go{color:var(--muted);font-size:1.3rem}
+.chip{font-size:.75rem;padding:2px 8px;border-radius:999px;font-weight:600;background:var(--off);color:var(--muted);white-space:nowrap}
+.chip:empty{display:none}
+.chip.ok{background:var(--ok-bg);color:var(--ok)}
+.chip.doing{background:var(--on);color:var(--on-ink)}
+.notice{font-size:.8rem;color:var(--muted);margin:0}
+.back{color:var(--accent);text-decoration:none;font-weight:600;font-size:.95rem;align-self:flex-start}
+a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lesson{display:flex;flex-direction:column;gap:20px}
+.lhead h2{font-size:1.5rem;line-height:1.3;margin:6px 0 4px;text-wrap:balance}
+.lhead .sub{margin:0;color:var(--muted)}
+.eyebrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.num{font-family:var(--f-mono);font-size:.85rem;color:var(--accent);letter-spacing:.04em}
+.player{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px}
+.vbox{width:100%;max-width:min(360px,100%);display:flex;flex-direction:column;background:#000;border-radius:14px;overflow:hidden}
+.player video{display:block;width:100%;max-height:72vh;aspect-ratio:9/16;background:#000;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vwrap{position:relative}
+.vskip{position:absolute;top:50%;transform:translate(-50%,-50%);padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font-size:.95rem;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s}
+.vskip.show{opacity:1;transition:none}
+.vbar{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#111826}
+.vbar button{background:none;border:0;color:#e8ecf4;font-size:1.1rem;width:32px;height:32px;padding:0;cursor:pointer}
+.vseek{flex:1;accent-color:#7fd4ff}
+.vt{font:12px ui-monospace,monospace;color:#93a0b8;min-width:36px;text-align:right}
+.player figcaption{font-size:.8rem;color:var(--muted)}
+.todo{background:var(--surface);border:2px solid var(--accent);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.tcount{font-family:var(--f-mono);font-size:.85rem;color:var(--accent)}
+.checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ck{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;min-height:44px}
+.ck .box{flex:0 0 26px;height:26px;border:2px solid var(--line);border-radius:8px;margin-top:1px;display:flex;align-items:center;justify-content:center}
+.ck[aria-pressed="true"]{background:var(--ok-bg);border-color:var(--ok)}
+.ck[aria-pressed="true"] .box{background:var(--ok);border-color:var(--ok)}
+.ck[aria-pressed="true"] .box::after{content:"✓";color:var(--surface);font-weight:700}
+.cbody{display:flex;flex-direction:column;gap:2px}
+.ctag{font-size:.7rem;font-weight:700;color:var(--accent)}
+.ct{font-weight:600}
+.ctip,.cdate{font-size:.8rem;color:var(--muted)}
+.cdate:empty{display:none}
+.memo{background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
+.memo>summary{cursor:pointer;font-size:.88rem;font-weight:600;color:var(--muted)}
+.memo .mdot{color:var(--accent)}
+.memo textarea{display:block;width:100%;margin-top:8px;font:inherit;font-size:16px;line-height:1.5;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);resize:vertical}
+.memo .msaved{font-size:.78rem;color:var(--muted)}
+.notes{display:flex;flex-direction:column;gap:14px}
+.note{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.note h3{font-size:1.1rem;margin:0 0 8px}
+.note p{margin:8px 0 0;color:var(--muted);font-size:.95rem}
+.vis ol,.vis ul{margin:0;padding-left:1.3em}
+.mid{font-size:1.05rem;font-weight:700}
+.hl{color:var(--accent);font-weight:700}
+.src{font-size:.78rem;color:var(--muted);margin:0}
+@media (prefers-reduced-motion:no-preference){.lesson{animation:fade .25s ease}}
+@keyframes fade{from{opacity:.4}to{opacity:1}}
+@media(max-width:400px){.gform{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.gform button{grid-column:1/3}}
+</style></head><body>
+<div class="wrap">
+  <section class="setup card" id="setup" hidden>
+    <h1 style="margin:0;font-size:1.35rem">우리 아이 성장 가이드</h1>
+    <p style="margin:0">아이가 태어난 <b>연도와 달</b>을 알려 주세요. 개월 수에 맞는 시기 · 검진 일정 · 강의를 보여 드려요.</p>
+    <form class="gform" id="sform" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto"><select id="sy" aria-label="태어난 해" required><option value="">태어난 해</option></select><select id="sm" aria-label="태어난 달" required><option value="">태어난 달</option></select><button type="submit" id="sgo" disabled>시작</button></form>
+    <p class="sprev" id="sprev" aria-live="polite">해와 달을 모두 골라 주세요.</p>
+    <button type="button" class="chg" id="scancel" hidden>취소하고 돌아가기</button>
+    <p class="hint">이 가이드는 만 3세 후반~초등 입학 전(42~83개월) 아이를 위한 내용이에요. 입력한 생년월과 기록은 <b>이 기기에만</b> 저장되고, 다른 사람에게 보이지 않아요.</p>
+  </section>
+  <section class="home">
+    <div class="brand"><h1>우리 아이 성장 가이드</h1><span class="ver">화면 V0.7 · 2026-12-13</span></div>
+    <div class="card">
+      <div class="lblrow"><span class="label" id="childlbl">지금 우리 아이 ()</span><button type="button" class="chg" id="chgbirth">생년월 바꾸기</button></div>
+      <div class="age"><b id="months">–</b><span id="agetxt"></span></div>
+      <div class="pnow" id="pnow"></div>
+      <div class="stats">
+        <div><b id="stcheck">–</b><span>이번 시기 체크</span></div>
+        <div><b id="stdone">–</b><span>마친 강의</span></div>
+        <div><b id="stschool">–</b><span>입학까지</span></div>
+      </div>
+      <a class="cta" id="ctatoday" href="#"><span>오늘 볼 강의 · <span class="ctxt"></span></span><span aria-hidden="true">›</span></a>
+    </div>
+    <div class="card req" id="reqcard" hidden>
+      <h2 class="sec">이 시기 강의 요청</h2>
+      <p class="rq-t" id="reqtxt"></p>
+      <button type="button" class="btn" id="reqbtn">이 시기 영상 만들기 요청</button>
+      <p class="hint" id="reqmsg" aria-live="polite"></p>
+      <div class="rq-alt" id="reqalt" hidden><p class="hint">요청이 바로 전달되지 않았어요. 아래 문구를 이 가이드를 공유해 준 분께 보내 주세요.</p><div class="rq-copy"><span id="reqcopy"></span><button type="button" class="chg" id="reqcp">복사</button></div></div>
+      <p class="hint">요청에는 <b>시기와 날짜만</b> 저장돼요. 보통 다음 날 새벽에 만들어져 이 화면에 올라와요.</p>
+    </div>
+    <div class="card">
+      <h2 class="sec">다가오는 검진</h2>
+      <ul class="evs" id="evs"></ul>
+      <p class="hint">정확한 기간 · 가까운 검진기관은 국민건강보험 건강iN(hi.nhis.or.kr)에서 확인하세요.</p>
+    </div>
+    <div class="card">
+      <h2 class="sec">키 기록</h2>
+      <form class="gform" id="gform" autocomplete="off">
+        <input type="date" id="gdate" aria-label="잰 날짜" required>
+        <input id="gcm" inputmode="decimal" placeholder="키 cm" aria-label="키 cm" required>
+        <input id="gkg" inputmode="decimal" placeholder="몸무게 kg" aria-label="몸무게 kg">
+        <button type="submit">저장</button>
+      </form>
+      <p class="hint" id="gsum">3개월마다, 아침 같은 시간에 벽에 대고 재서 적어 두세요.</p>
+      <ul class="glist" id="glist"></ul>
+    </div>
+    <h2 class="sec">시기별 강의</h2>
+    <details class="unit" data-per="P1" data-from="42" data-to="47"><summary><span class="inum">P1</span><span class="utitle">만 3세 후반 · 42~47개월<span class="utheme">말이 문장이 되고, 상상 놀이가 커지는 때</span></span><span class="ucount" data-uc="P1"></span></summary><ul class="list"><li><a class="item" href="#P1-1"><span class="inum">P1-1</span><span class="ibody"><span class="iname">지금 시기 한눈에 (42~47개월 발달 지도 · 6차 검진)</span><span class="isub">말 · 마음 · 생각 · 몸, 그리고 6차 건강검진</span><span class="iseen" data-seen="P1-1" hidden></span></span><span class="chip st" data-st="P1-1"></span><span class="go" aria-hidden="true">›</span></a></li><li><a class="item" href="#P1-2"><span class="inum">P1-2</span><span class="ibody"><span class="iname">키가 자라는 세 가지 (잠 · 뛰기 · 밥)</span><span class="isub">집에서 매일 챙길 수 있는 것</span><span class="iseen" data-seen="P1-2" hidden></span></span><span class="chip st" data-st="P1-2"></span><span class="go" aria-hidden="true">›</span></a></li><li><a class="item" href="#P1-3"><span class="inum">P1-3</span><span class="ibody"><span class="iname">대화하며 책 읽기 (묻고 · 받아 주고 · 늘려 주고 · 다시)</span><span class="isub">같은 그림책으로 말과 생각을 키우는 법</span><span class="iseen" data-seen="P1-3" hidden></span></span><span class="chip st" data-st="P1-3"></span><span class="go" aria-hidden="true">›</span></a></li><li><a class="item" href="#P1-4"><span class="inum">P1-4</span><span class="ibody"><span class="iname">멈춰! 놀이로 키우는 참는 힘 (무궁화 꽃이 피었습니다)</span><span class="isub">무궁화 꽃이 피었습니다 · 얼음 춤 · 반대로 하기</span><span class="iseen" data-seen="P1-4" hidden></span></span><span class="chip st" data-st="P1-4"></span><span class="go" aria-hidden="true">›</span></a></li><li><a class="item" href="#P1-5"><span class="inum">P1-5</span><span class="ibody"><span class="iname">'똑똑하네' 대신 '끝까지 해 봤구나' (과정 칭찬)</span><span class="isub">어려운 일에 다시 도전하게 만드는 칭찬</span><span class="iseen" data-seen="P1-5" hidden></span></span><span class="chip st" data-st="P1-5"></span><span class="go" aria-hidden="true">›</span></a></li><li><a class="item" href="#P1-6"><span class="inum">P1-6</span><span class="ibody"><span class="iname">떼쓸 때: 마음은 받아 주고, 행동은 단호하게</span><span class="isub">오은영 박사가 강조하는 원칙을 참고했어요</span><span class="iseen" data-seen="P1-6" hidden></span></span><span class="chip st" data-st="P1-6"></span><span class="go" aria-hidden="true">›</span></a></li><li><div class="item planned"><span class="inum">P1-7</span><span class="ibody"><span class="iname">부모가 욱할 때: 먼저 멈추고 숨 고르기</span><span class="isub">준비 중</span></span></div></li></ul></details><details class="unit" data-per="P2" data-from="48" data-to="53"><summary><span class="inum">P2</span><span class="utitle">만 4세 전반 · 48~53개월<span class="utheme">'왜?'가 폭발하고, 규칙 있는 놀이를 시작하는 때</span></span><span class="ucount" data-uc="P2"></span></summary><ul class="list"><li><div class="item planned"><span class="inum">P2-1</span><span class="ibody"><span class="iname">48개월 발달 지도 (만 4세가 되면)</span><span class="isub">준비 중</span></span></div></li><li><div class="item planned"><span class="inum">P2-2</span><span class="ibody"><span class="iname">숫자판 보드게임으로 키우는 수 감각</span><span class="isub">준비 중</span></span></div></li><li><div class="item planned"><span class="inum">P2-3</span><span class="ibody"><span class="iname">블록 · 퍼즐로 키우는 공간 감각</span><span class="isub">준비 중</span></span></div></li><li><div class="item planned"><span class="inum">P2-4</span><span class="ibody"><span class="iname">'왜?' 질문에 답하는 법 (호기심 키우기)</span><span class="isub">준비 중</span></span></div></li><li><div class="item planned"><span class="inum">P2-5</span><span class="ibody"><span class="iname">기다려 주기: 스스로 해 볼 시간 주기</span><span class="isub">준비 중</span></span></div></li><li><div class="item planned"><span class="inum">P2-6</span><span class="ibody"><span class="iname">'안 돼'는 짧고 늘 같게 (집 규칙 세 가지)</span><span class="isub">준비 중</span></span></div></li></ul></details><details class="unit" data-per="P3" data-from="54" data-to="59"><summary><span class="inum">P3</span><span class="utitle">만 4세 후반 · 54~59개월<span class="utheme">소리와 글자에 관심이 생기는 때</span></span><span class="ucount" data-uc="P3"></span></summary><ul class="list"><li><div class="item planned"><span class="inum">P3-1</span><span class="ibody"><span class="iname">7차 건강검진 · 구강검진 챙기기</span><span class="isub">준비 중</span></span></div></li><li><div class="item planned"><span class="inum">P3-2</span><span class="ibody"><span class="iname">소리 놀이 (끝말잇기 · 첫소리 찾기)로 한글 준비</span><span class="isub">준비 중</span></span></div></li><li><div class="item planned"><span class="inum">P3-3</span><span class="ibody"><span class="iname">감정에 이름 붙이기</span><span class="isub">준비 중</span></span></div></li><li><div class="item planned"><span class="inum">P3-4</span><span class="ibody"><span class="iname">화면 시간 약속 만들기</span><span class="isub">준비 중</span></span></div></li><li><div class="item planned"><span class="inum">P3-5</span><span class="ibody"><span class="iname">친구와 다툴 때: 마음 말하기와 화해</span><span class="isub">준비 중</span></span></div></li></ul></details><details class="unit" data-per="P4" data-from="60" data-to="65"><summary><span class="inum">P4</span><span class="utitle">만 5세 전반 · 60~65개월<span class="utheme">손끝이 야무지고, 셈을 놀이로 하는 때</span></span><span class="ucount" data-uc="P4"></span></summary><ul class="list"><li><div class="item planned"><span class="inum">P4-1</span><span class="ibody"><span class="iname">60개월 발달 지도 (만 5세가 되면)</span><span class="isub">준비 중</span></span></div></li><li><div class="item planned"><span class="inum">P4-2</span><span class="ibody"><span class="iname">그리기 · 가위질로 키우는 손끝 힘</span><span class="isub">준비 중</span></span></div></li><li><div class="item planned"><span class="inum">P4-3</span><span class="ibody"><span class="iname">10까지 더하기 · 빼기를 놀이로</span><span class="isub">준비 중</span></span></div></li><li><div class="item planned"><span class="inum">P4-4</span><span class="ibody"><span class="iname">악기와 노래 (박자 맞추기)</span><span class="isub">준비 중</span></span></div></li><li><div class="item planned"><span class="inum">P4-5</span><span class="ibody"><span class="iname">겁이 많을 때: 불안을 작게 나눠 이겨 내기</span><span class="isub">준비 중</span></span></div></li></ul></details><details class="unit" data-per="P5" data-from="66" data-to="71"><summary><span class="inum">P5</span><span class="utitle">만 5세 후반 · 66~71개월<span class="utheme">스스로 계획하고 돌아보는 때</span></span><span class="ucount" data-uc="P5"></span></summary><ul class="list"><li><div class="item planned"><span class="inum">P5-1</span><span class="ibody"><span class="iname">8차 건강검진 챙기기</span><span class="isub">준비 중</span></span></div></li><li><div class="item planned"><span class="inum">P5-2</span><span class="ibody"><span class="iname">이름 쓰기와 글자 읽기 시작</span><span class="isub">준비 중</span></span></div></li><li><div class="item planned"><span class="inum">P5-3</span><span class="ibody"><span class="iname">계획하고 돌아보기 놀이</span><span class="isub">준비 중</span></span></div></li><li><div class="item planned"><span class="inum">P5-4</span><span class="ibody"><span class="iname">줄넘기 · 두발자전거 (온몸 협응)</span><span class="isub">준비 중</span></span></div></li><li><div class="item planned"><span class="inum">P5-5</span><span class="ibody"><span class="iname">지는 걸 못 참을 때: 게임에서 지는 연습</span><span class="isub">준비 중</span></span></div></li></ul></details><details class="unit" data-per="P6" data-from="72" data-to="83"><summary><span class="inum">P6</span><span class="utitle">만 6세 (입학 준비) · 72~83개월<span class="utheme">초등학교 입학을 준비하는 때</span></span><span class="ucount" data-uc="P6"></span></summary><ul class="list"><li><div class="item planned"><span class="inum">P6-1</span><span class="ibody"><span class="iname">입학 준비 체크 (몸 · 생활 · 마음)</span><span class="isub">준비 중</span></span></div></li><li><div class="item planned"><span class="inum">P6-2</span><span class="ibody"><span class="iname">스스로 하기 (가방 · 옷 · 정리)</span><span class="isub">준비 중</span></span></div></li><li><div class="item planned"><span class="inum">P6-3</span><span class="ibody"><span class="iname">생활 속 수학 이야기</span><span class="isub">준비 중</span></span></div></li><li><div class="item planned"><span class="inum">P6-4</span><span class="ibody"><span class="iname">혼자 읽기로 넘어가는 독서 습관</span><span class="isub">준비 중</span></span></div></li><li><div class="item planned"><span class="inum">P6-5</span><span class="ibody"><span class="iname">새로운 곳이 낯설 때: 입학 전 마음 준비</span><span class="isub">준비 중</span></span></div></li></ul></details>
+    <p class="notice">이 가이드는 일반적인 성장·발달 정보예요. 아이마다 속도가 다르고, 의료 진단을 대신하지 않아요. 걱정되는 점은 소아청소년과에 물어보세요. 생년월 · 체크 · 키 기록은 이 기기에만 저장돼요.</p>
+  </section>
+  
+  <article class="lesson" data-lesson="P1-1" hidden>
+    <a class="back" href="#">← 성장 가이드 처음으로</a>
+    <header class="lhead">
+      <div class="eyebrow"><span class="num">P1-1</span><span class="chip">만 3세 후반</span><span class="chip st" data-st="P1-1"></span></div>
+      <h2>지금 시기 한눈에 · 42~47개월 발달 지도</h2>
+      <p class="sub">말 · 마음 · 생각 · 몸, 그리고 6차 건강검진</p>
+    </header>
+    <figure class="player">
+      <div class="vbox">
+        <div class="vwrap"><video playsinline preload="metadata" poster="posters/P1-1-now-pub.jpg" src="videos/P1-1-now-pub.mp4"></video><div class="vskip" aria-hidden="true"></div></div>
+        <div class="vbar"><button type="button" class="vpp" aria-label="재생">▶</button><input type="range" class="vseek" min="0" max="1000" value="0" aria-label="재생 위치"><span class="vt">0:00</span><button type="button" class="vfs" aria-label="전체 화면">⛶</button></div>
+      </div>
+      <figcaption>약 2~3분 · 한국어 내레이션과 자막. 소리 없이 자막만 봐도 돼요</figcaption>
+    </figure>
+    <section class="todo" data-num="P1-1">
+      <h2 class="sec">이번 주 해 볼 일 <span class="tcount"></span></h2>
+      <ul class="checks">
+        <li><button type="button" class="ck" data-i="0" aria-pressed="false">
+          <span class="box" aria-hidden="true"></span>
+          <span class="cbody"><span class="ctag">할 일</span><span class="ct">6차 영유아 건강검진 예약하기</span><span class="ctip">건강iN 사이트·앱에서 검진 기간과 가까운 기관을 확인해요</span><span class="cdate"></span></span>
+        </button></li>
+        <li><button type="button" class="ck" data-i="1" aria-pressed="false">
+          <span class="box" aria-hidden="true"></span>
+          <span class="cbody"><span class="ctag">할 일</span><span class="ct">3차 구강검진(치과)도 함께 예약하기</span><span class="ctip">42~53개월 사이 한 번</span><span class="cdate"></span></span>
+        </button></li>
+        <li><button type="button" class="ck" data-i="2" aria-pressed="false">
+          <span class="box" aria-hidden="true"></span>
+          <span class="cbody"><span class="ctag">관찰</span><span class="ct">'오늘 뭐 했어?' 물어보고, 몇 낱말 문장으로 대답하는지 들어 보기</span><span class="ctip">네 낱말 이상이면 이 시기 모습이에요</span><span class="cdate"></span></span>
+        </button></li>
+        <li><button type="button" class="ck" data-i="3" aria-pressed="false">
+          <span class="box" aria-hidden="true"></span>
+          <span class="cbody"><span class="ctag">관찰</span><span class="ct">공 주고받기 놀이 10번 해 보기</span><span class="ctip">큰 공을 2~3걸음 거리에서 던져 줘요</span><span class="cdate"></span></span>
+        </button></li>
+        <li><button type="button" class="ck" data-i="4" aria-pressed="false">
+          <span class="box" aria-hidden="true"></span>
+          <span class="cbody"><span class="ctag">놀이</span><span class="ct">역할놀이 한 번 함께 하기 (식당 · 병원 · 소방관)</span><span class="ctip">아이가 정한 역할을 따라가 주세요</span><span class="cdate"></span></span>
+        </button></li></ul>
+      <details class="memo"><summary>메모<span class="mdot" hidden> ●</span></summary>
+        <textarea rows="3" placeholder="해 보면서 본 아이 모습, 새로 한 말을 적어 두세요. 자동으로 저장돼요." aria-label="메모"></textarea>
+        <span class="msaved" aria-live="polite"></span></details>
+    </section>
+    <div class="notes">
+      <h2 class="sec">정리 노트</h2>
+      <section class="note">
+        <h3>우리 아이, 지금 몇 개월?</h3>
+        <div class="vis"><div class='mid'>태어난 달부터 오늘까지 세기 → 이 강의는 <span class='hl'>42~47개월</span> (만 3세 후반)</div></div>
+        <p>우리 아이가 지금 몇 개월인지 바로 말할 수 있나요? 태어난 달부터 오늘까지 달을 세면 돼요. 이 강의는 42~47개월, 만 3세 후반 아이를 위한 내용이에요. 오늘은 이 시기 아이가 보통 무엇을 하는지, 그리고 꼭 챙길 일을 봐요.</p>
+      </section>
+      <section class="note">
+        <h3>발달 지도는 네 갈래</h3>
+        <div class="vis">말 · 마음 · 생각 · 몸, 네 갈래는 <span class='hl'>함께</span> 자라요</div>
+        <p>발달은 네 갈래로 나눠 보면 쉬워요. 말, 마음, 생각, 몸이에요. 네 갈래는 따로 자라지 않아요. 함께 놀고 이야기할 때 한꺼번에 자라요.</p>
+      </section>
+      <section class="note">
+        <h3>말: 문장으로 이야기해요</h3>
+        <div class="vis"><ul><li>네 낱말(어절) 이상의 문장</li><li>오늘 있었던 일 한 가지를 이야기</li><li>'외투는 왜 입어?' 같은 질문에 대답</li></ul></div>
+        <p>네 살 무렵 아이는 네 낱말 이상으로 된 문장을 말해요. '나 오늘 친구랑 블록 쌓았어'처럼, 하루에 있었던 일을 짧게 이야기해요. '외투는 왜 입어?' 같은 간단한 질문에도 대답할 수 있어요.</p>
+      </section>
+      <section class="note">
+        <h3>마음과 생각: 역할놀이와 색 이름</h3>
+        <div class="vis"><ul><li>마음: 선생님·소방관이 되어 노는 역할놀이, 속상한 친구 달래기</li><li>생각: 색 이름 몇 가지, 아는 이야기의 다음 장면 맞히기</li></ul></div>
+        <p>마음 쪽에서는 선생님이나 소방관이 되어 노는 역할놀이를 해요. 다친 친구나 속상한 친구를 달래 주기도 해요. 생각 쪽에서는 색 이름을 몇 가지 말하고, 잘 아는 이야기에서 다음에 무슨 일이 일어날지 말할 수 있어요.</p>
+      </section>
+      <section class="note">
+        <h3>몸: 공 받기, 스스로 먹기</h3>
+        <div class="vis"><ul><li>굴러오거나 던진 큰 공을 대부분 받음</li><li>혼자 먹고, 어른이 지켜볼 때 컵에 물 따르기</li><li>크레용을 주먹이 아니라 손가락으로 쥠</li></ul></div>
+        <p>몸 쪽에서는 던져 준 큰 공을 대부분 받아요. 혼자 떠먹고, 어른이 옆에서 지켜볼 때 컵에 물도 따라요. 크레용은 주먹이 아니라 손가락으로 쥐어요.</p>
+      </section>
+      <section class="note">
+        <h3>늦으면 어떡하죠?</h3>
+        <div class="vis">목록은 시험이 아니라 <span class='hl'>관찰 도구</span>. 다만 <b>할 수 있던 것을 잃거나</b>, <b>여러 갈래가 함께 늦으면</b> 소아청소년과에 상담</div>
+        <p>이 목록은 시험이 아니에요. 아이마다 몇 달씩 빠르기도, 늦기도 해요. 다만 할 수 있던 말이나 동작을 잃어버리거나, 여러 갈래가 한꺼번에 늦으면 혼자 고민하지 말고 소아청소년과에 물어보세요.</p>
+      </section>
+      <section class="note">
+        <h3>이 시기 꼭 챙길 일: 6차 건강검진</h3>
+        <div class="vis"><ul><li><b>6차 영유아 건강검진</b>: 42~48개월 (우리 아이 날짜는 강의실 첫 화면 '다가오는 검진'에서)</li><li><b>3차 영유아 구강검진</b>: 42~53개월</li><li>정확한 마감일 · 가까운 검진기관: 국민건강보험 <b>건강iN</b> 사이트·앱</li></ul></div>
+        <p>이 시기 꼭 챙길 일은 6차 영유아 건강검진이에요. 42개월부터 48개월 사이에 받아요. 기간은 개월 수로 정해져요. 강의실 첫 화면 '다가오는 검진'에서 우리 아이 날짜를 확인하세요. 치과 구강검진도 42개월부터 53개월 사이에 한 번 받아요. 정확한 마감일과 가까운 검진 기관은 국민건강보험 건강iN에서 확인하세요.</p>
+      </section>
+      <section class="note">
+        <h3>세 줄 요약</h3>
+        <div class="vis"><ol><li>42~47개월: 말·마음·생각·몸이 함께 자라는 시기</li><li>목록은 관찰 도구, 걱정되면 상담</li><li>6차 건강검진 + 구강검진을 이번 기간에</li></ol></div>
+        <p>정리해요. 첫째, 지금은 말, 마음, 생각, 몸이 함께 자라는 시기예요. 둘째, 발달 목록은 시험이 아니라 관찰 도구예요. 셋째, 6차 건강검진과 구강검진을 이번 기간에 꼭 받으세요. 아래 '이번 주 해 볼 일'을 하나씩 체크해 보세요.</p>
+      </section>
+    </div>
+    <p class="src">참고: 미국 질병통제예방센터(CDC) 'Learn the Signs. Act Early.' 발달 이정표 (48개월) · 국민건강보험공단 영유아 건강검진 안내 (6차 42~48개월, 구강검진 42~53개월)</p>
+  </article>
+  <article class="lesson" data-lesson="P1-2" hidden>
+    <a class="back" href="#">← 성장 가이드 처음으로</a>
+    <header class="lhead">
+      <div class="eyebrow"><span class="num">P1-2</span><span class="chip">만 3세 후반</span><span class="chip st" data-st="P1-2"></span></div>
+      <h2>키가 자라는 세 가지 · 잠 · 뛰기 · 밥</h2>
+      <p class="sub">집에서 매일 챙길 수 있는 것</p>
+    </header>
+    <figure class="player">
+      <div class="vbox">
+        <div class="vwrap"><video playsinline preload="metadata" poster="posters/P1-2-grow.jpg" src="videos/P1-2-grow.mp4"></video><div class="vskip" aria-hidden="true"></div></div>
+        <div class="vbar"><button type="button" class="vpp" aria-label="재생">▶</button><input type="range" class="vseek" min="0" max="1000" value="0" aria-label="재생 위치"><span class="vt">0:00</span><button type="button" class="vfs" aria-label="전체 화면">⛶</button></div>
+      </div>
+      <figcaption>약 2~3분 · 한국어 내레이션과 자막. 소리 없이 자막만 봐도 돼요</figcaption>
+    </figure>
+    <section class="todo" data-num="P1-2">
+      <h2 class="sec">이번 주 해 볼 일 <span class="tcount"></span></h2>
+      <ul class="checks">
+        <li><button type="button" class="ck" data-i="0" aria-pressed="false">
+          <span class="box" aria-hidden="true"></span>
+          <span class="cbody"><span class="ctag">습관</span><span class="ct">5일 동안 같은 시각에 재우기</span><span class="ctip">예: 밤 9시 불 끄기</span><span class="cdate"></span></span>
+        </button></li>
+        <li><button type="button" class="ck" data-i="1" aria-pressed="false">
+          <span class="box" aria-hidden="true"></span>
+          <span class="cbody"><span class="ctag">습관</span><span class="ct">잠들기 1시간 전 화면 끄기</span><span class="ctip">씻기 → 책 → 불 끄기 순서 만들기</span><span class="cdate"></span></span>
+        </button></li>
+        <li><button type="button" class="ck" data-i="2" aria-pressed="false">
+          <span class="box" aria-hidden="true"></span>
+          <span class="cbody"><span class="ctag">놀이</span><span class="ct">하루 1시간 숨차게 뛰어놀기 (3일 이상)</span><span class="ctip">놀이터 · 술래잡기 · 공 차기</span><span class="cdate"></span></span>
+        </button></li>
+        <li><button type="button" class="ck" data-i="3" aria-pressed="false">
+          <span class="box" aria-hidden="true"></span>
+          <span class="cbody"><span class="ctag">습관</span><span class="ct">단 음료 · 주스 대신 물이나 우유 주기</span><span class="cdate"></span></span>
+        </button></li>
+        <li><button type="button" class="ck" data-i="4" aria-pressed="false">
+          <span class="box" aria-hidden="true"></span>
+          <span class="cbody"><span class="ctag">할 일</span><span class="ct">아침에 키 · 몸무게 재서 첫 화면 '키 기록'에 적기</span><span class="ctip">다음 측정은 3개월 뒤</span><span class="cdate"></span></span>
+        </button></li></ul>
+      <details class="memo"><summary>메모<span class="mdot" hidden> ●</span></summary>
+        <textarea rows="3" placeholder="해 보면서 본 아이 모습, 새로 한 말을 적어 두세요. 자동으로 저장돼요." aria-label="메모"></textarea>
+        <span class="msaved" aria-live="polite"></span></details>
+    </section>
+    <div class="notes">
+      <h2 class="sec">정리 노트</h2>
+      <section class="note">
+        <h3>1년에 몇 cm 자랄까?</h3>
+        <div class="vis">만 3세가 지나면 보통 <span class='hl'>1년에 6~7cm 안팎</span> (사춘기 전까지 조금씩 줄어 5~6cm 정도)</div>
+        <p>네 살 무렵 아이는 1년에 키가 얼마나 자랄까요? 보통 1년에 6~7cm 안팎이에요. 한 달이면 0.5cm 정도죠. 타고난 키는 정해져 있지만, 그만큼 잘 자라도록 집에서 챙길 일이 세 가지 있어요.</p>
+      </section>
+      <section class="note">
+        <h3>첫째, 잠</h3>
+        <div class="vis"><ul><li>3~5살: 낮잠 포함 <b>하루 10~13시간</b></li><li>성장호르몬은 잠든 뒤 <b>깊은 잠</b>에서 많이 나옴</li></ul></div>
+        <p>첫째는 잠이에요. 3~5살 아이는 낮잠을 합쳐 하루 10~13시간 자는 것이 좋아요. 밤 9시에 자서 아침 7시 반에 일어나면 10시간 반이에요. 키를 자라게 하는 성장호르몬은 잠든 뒤 깊은 잠에 빠졌을 때 많이 나와요.</p>
+      </section>
+      <section class="note">
+        <h3>잠드는 순서를 늘 같게</h3>
+        <div class="vis">매일 같은 시각 · 잠들기 1시간 전 화면 끄기 · <span class='hl'>씻기 → 책 → 불 끄기</span></div>
+        <p>그래서 매일 같은 시각에 자고 같은 시각에 일어나는 것이 중요해요. 잠들기 1시간 전에는 텔레비전과 휴대폰을 꺼 주세요. 씻기, 책 읽기, 불 끄기처럼 늘 같은 순서를 만들면 몸이 먼저 잠을 준비해요.</p>
+      </section>
+      <section class="note">
+        <h3>둘째, 뛰기</h3>
+        <div class="vis">세계보건기구(WHO) 3~4살 권장: 하루 <b>180분</b> 이상 움직이기, 그중 <b>60분</b>은 숨이 찰 만큼</div>
+        <p>둘째는 뛰기예요. 세계보건기구는 3~4살 아이가 하루 3시간 이상 몸을 움직이기를 권해요. 그중 1시간은 숨이 찰 만큼 신나게 뛰어노는 시간이에요. 놀이터 달리기, 계단 오르기, 공 차기처럼 놀이로 채우면 돼요.</p>
+      </section>
+      <section class="note">
+        <h3>셋째, 밥</h3>
+        <div class="vis"><ul><li>키를 크게 하는 <b>한 가지 음식은 없음</b></li><li>단백질(고기·생선·달걀·콩) + 채소 + 곡물을 골고루</li><li>우유·치즈 같은 유제품 하루 2번 정도, 단 음료·주스는 줄이기</li></ul></div>
+        <p>셋째는 밥이에요. 먹기만 하면 키가 크는 한 가지 음식은 없어요. 고기, 생선, 달걀, 콩 같은 단백질과 채소, 곡물을 골고루 먹는 것이 기본이에요. 우유나 치즈는 하루 두 번 정도 주고, 단 음료와 주스는 줄여 주세요.</p>
+      </section>
+      <section class="note">
+        <h3>키는 3개월마다 재서 기록</h3>
+        <div class="vis">3개월마다 · 같은 아침 시간 · 벽에 대고 재기 → 강의실 첫 화면 <b>키 기록</b>에 적기. <span class='hl'>1년에 4cm 미만</span>이면 성장 상담</div>
+        <p>키는 3개월마다, 아침 같은 시간에 벽에 대고 재서 기록해 보세요. 강의실 첫 화면의 키 기록 칸에 적어 두면 1년 동안 자란 키가 보여요. 1년에 4cm보다 덜 자라면 소아청소년과에서 성장 상담을 받아 보세요.</p>
+      </section>
+      <section class="note">
+        <h3>세 줄 요약</h3>
+        <div class="vis"><ol><li>잠: 하루 10~13시간, 늘 같은 시각과 순서</li><li>뛰기: 하루 3시간 움직이고 1시간은 숨차게</li><li>밥: 골고루 + 유제품, 단 음료 줄이기</li></ol></div>
+        <p>정리해요. 첫째, 잠은 하루 10~13시간, 늘 같은 시각과 순서로. 둘째, 하루 3시간 움직이고 그중 1시간은 숨차게 뛰어놀기. 셋째, 골고루 먹고 단 음료는 줄이기. 아래 '이번 주 해 볼 일'을 하나씩 체크해 보세요.</p>
+      </section>
+    </div>
+    <p class="src">참고: 미국수면의학회(AASM) 소아 수면시간 권고 (3~5세 10~13시간) · 세계보건기구(WHO) 5세 미만 신체활동·좌식행동·수면 지침 (2019) · 질병관리청 2017 소아청소년 성장도표</p>
+  </article>
+  <article class="lesson" data-lesson="P1-3" hidden>
+    <a class="back" href="#">← 성장 가이드 처음으로</a>
+    <header class="lhead">
+      <div class="eyebrow"><span class="num">P1-3</span><span class="chip">만 3세 후반</span><span class="chip st" data-st="P1-3"></span></div>
+      <h2>대화하며 책 읽기 · 묻고 · 받고 · 늘리고 · 다시</h2>
+      <p class="sub">같은 그림책으로 말과 생각을 키우는 법</p>
+    </header>
+    <figure class="player">
+      <div class="vbox">
+        <div class="vwrap"><video playsinline preload="metadata" poster="posters/P1-3-read.jpg" src="videos/P1-3-read.mp4"></video><div class="vskip" aria-hidden="true"></div></div>
+        <div class="vbar"><button type="button" class="vpp" aria-label="재생">▶</button><input type="range" class="vseek" min="0" max="1000" value="0" aria-label="재생 위치"><span class="vt">0:00</span><button type="button" class="vfs" aria-label="전체 화면">⛶</button></div>
+      </div>
+      <figcaption>약 2~3분 · 한국어 내레이션과 자막. 소리 없이 자막만 봐도 돼요</figcaption>
+    </figure>
+    <section class="todo" data-num="P1-3">
+      <h2 class="sec">이번 주 해 볼 일 <span class="tcount"></span></h2>
+      <ul class="checks">
+        <li><button type="button" class="ck" data-i="0" aria-pressed="false">
+          <span class="box" aria-hidden="true"></span>
+          <span class="cbody"><span class="ctag">습관</span><span class="ct">하루 10~15분 함께 그림책 읽기 (5일)</span><span class="ctip">잠들기 전 순서에 넣으면 쉬워요</span><span class="cdate"></span></span>
+        </button></li>
+        <li><button type="button" class="ck" data-i="1" aria-pressed="false">
+          <span class="box" aria-hidden="true"></span>
+          <span class="cbody"><span class="ctag">놀이</span><span class="ct">한 장면에서 '묻고 · 받고 · 늘리고 · 다시' 한 바퀴 해 보기</span><span class="cdate"></span></span>
+        </button></li>
+        <li><button type="button" class="ck" data-i="2" aria-pressed="false">
+          <span class="box" aria-hidden="true"></span>
+          <span class="cbody"><span class="ctag">놀이</span><span class="ct">'다음엔 어떻게 될까?' 질문 한 번 하기</span><span class="ctip">책장을 넘기기 전에 물어봐요</span><span class="cdate"></span></span>
+        </button></li>
+        <li><button type="button" class="ck" data-i="3" aria-pressed="false">
+          <span class="box" aria-hidden="true"></span>
+          <span class="cbody"><span class="ctag">놀이</span><span class="ct">책 이야기를 아이의 경험과 이어 보기</span><span class="ctip">'우리도 ○○ 했지?'</span><span class="cdate"></span></span>
+        </button></li>
+        <li><button type="button" class="ck" data-i="4" aria-pressed="false">
+          <span class="box" aria-hidden="true"></span>
+          <span class="cbody"><span class="ctag">관찰</span><span class="ct">아이가 처음 쓴 새 낱말 하나 메모하기</span><span class="ctip">아래 메모 칸에 적어 두세요</span><span class="cdate"></span></span>
+        </button></li></ul>
+      <details class="memo"><summary>메모<span class="mdot" hidden> ●</span></summary>
+        <textarea rows="3" placeholder="해 보면서 본 아이 모습, 새로 한 말을 적어 두세요. 자동으로 저장돼요." aria-label="메모"></textarea>
+        <span class="msaved" aria-live="polite"></span></details>
+    </section>
+    <div class="notes">
+      <h2 class="sec">정리 노트</h2>
+      <section class="note">
+        <h3>끝까지 읽어 줄까, 멈춰서 이야기할까?</h3>
+        <div class="vis">책을 읽다가 멈춰 <span class='hl'>아이와 말을 주고받는</span> 읽기 = 대화식 읽기</div>
+        <p>그림책을 끝까지 쭉 읽어 주는 것과, 중간중간 멈춰 이야기를 나누는 것. 어느 쪽이 아이의 말을 더 키울까요? 답은 이야기를 나누는 쪽이에요. 이렇게 읽는 법을 '대화식 읽기'라고 불러요.</p>
+      </section>
+      <section class="note">
+        <h3>중요한 건 주고받은 횟수</h3>
+        <div class="vis">어른이 혼자 들려준 말의 양보다 <b>말을 주고받은 횟수</b>가 중요 (MIT 연구, 2018)</div>
+        <p>어른이 혼자 들려준 말의 양보다, 아이와 말을 주고받은 횟수가 중요해요. 한 연구에서는 대화를 많이 주고받은 아이일수록 언어를 맡은 뇌 부분이 더 활발했어요. 탁구공처럼 말이 오가게 만드는 것, 그게 오늘의 핵심이에요.</p>
+      </section>
+      <section class="note">
+        <h3>네 단계: 묻고 · 받고 · 늘리고 · 다시</h3>
+        <div class="vis"><ol><li><b>묻기</b>: 그림을 가리키며 질문</li><li><b>받아 주기</b>: 아이 대답에 반응</li><li><b>늘려 주기</b>: 낱말을 더해 다시 들려주기</li><li><b>다시 말하기</b>: 늘린 문장을 아이가 말해 보게</li></ol></div>
+        <p>방법은 네 단계예요. 묻고, 받아 주고, 늘려 주고, 다시 말하게 해요. 영어로는 피어(PEER)라고 불러요. 한 장면에서 한 바퀴만 돌면 충분해요.</p>
+      </section>
+      <section class="note">
+        <h3>한 장면으로 해 보기</h3>
+        <div class="vis"><div class='mid'>엄마 "곰이 뭐 하고 있어?" → 아이 "사과."<br>엄마 "맞아, 사과네! 곰이 빨간 사과를 따고 있구나."<br>엄마 "너도 말해 볼래?" → 아이 "곰이 빨간 사과 따!"</div></div>
+        <p>곰이 사과를 따는 그림이 나왔어요. 먼저 물어요. '곰이 뭐 하고 있어?' 아이가 '사과.'라고 짧게 대답하면, '맞아, 사과네!' 하고 받아 줘요. 그리고 늘려 줘요. '곰이 빨간 사과를 따고 있구나.' 마지막으로 '너도 말해 볼래?' 하면 아이가 '곰이 빨간 사과 따!' 하고 말해요. 한 낱말이 다섯 낱말 문장이 됐어요.</p>
+      </section>
+      <section class="note">
+        <h3>생각해야 답할 수 있는 질문</h3>
+        <div class="vis"><ul><li>'이게 뭐야?' 말고도</li><li>'다음엔 어떻게 될까?' · '너라면 어떻게 할래?' · '왜 울고 있을까?'</li><li>책과 아이 경험 잇기: '우리도 지난번에 사과 땄지?'</li></ul></div>
+        <p>'이게 뭐야?'만 묻지 말고, 생각해야 답할 수 있는 질문도 섞어요. '다음엔 어떻게 될까?', '너라면 어떻게 할래?' 같은 질문이요. 책을 아이 경험과 이어 주면 더 좋아요. '우리도 지난번에 사과 땄지?'</p>
+      </section>
+      <section class="note">
+        <h3>흔한 실수</h3>
+        <div class="vis"><ul><li>질문이 너무 많아 <b>시험</b>처럼 됨 → 한 장면에 한두 개</li><li>틀린 말에 '아니야' → 맞는 말로 <b>늘려서</b> 다시 들려주기</li></ul></div>
+        <p>흔한 실수는 질문을 너무 많이 해서 책 읽기가 시험처럼 되는 거예요. 한 장면에 질문 한두 개면 충분해요. 아이가 넘기고 싶어 하면 따라가 주세요. 아이가 틀린 말을 해도 '아니야' 대신, 맞는 말로 늘려서 다시 들려주면 돼요.</p>
+      </section>
+      <section class="note">
+        <h3>세 줄 요약</h3>
+        <div class="vis"><ol><li>말을 주고받는 횟수가 말과 생각을 키움</li><li>묻고 · 받아 주고 · 늘려 주고 · 다시 말하게</li><li>질문은 한 장면에 한두 개, 즐겁게</li></ol></div>
+        <p>정리해요. 첫째, 말을 주고받는 횟수가 아이의 말과 생각을 키워요. 둘째, 묻고, 받아 주고, 늘려 주고, 다시 말하게 해요. 셋째, 질문은 한 장면에 한두 개. 즐거운 시간이 먼저예요. 아래 '이번 주 해 볼 일'을 하나씩 체크해 보세요.</p>
+      </section>
+    </div>
+    <p class="src">참고: Whitehurst 외 (1988) 대화식 읽기(Dialogic Reading) 연구, PEER 순서 · Romeo 외 (2018) 'Beyond the 30-Million-Word Gap', Psychological Science (MIT)</p>
+  </article>
+  <article class="lesson" data-lesson="P1-4" hidden>
+    <a class="back" href="#">← 성장 가이드 처음으로</a>
+    <header class="lhead">
+      <div class="eyebrow"><span class="num">P1-4</span><span class="chip">만 3세 후반</span><span class="chip st" data-st="P1-4"></span></div>
+      <h2>멈춰! 놀이로 키우는 · 참는 힘</h2>
+      <p class="sub">무궁화 꽃이 피었습니다 · 얼음 춤 · 반대로 하기</p>
+    </header>
+    <figure class="player">
+      <div class="vbox">
+        <div class="vwrap"><video playsinline preload="metadata" poster="posters/P1-4-stop-game.jpg" src="videos/P1-4-stop-game.mp4"></video><div class="vskip" aria-hidden="true"></div></div>
+        <div class="vbar"><button type="button" class="vpp" aria-label="재생">▶</button><input type="range" class="vseek" min="0" max="1000" value="0" aria-label="재생 위치"><span class="vt">0:00</span><button type="button" class="vfs" aria-label="전체 화면">⛶</button></div>
+      </div>
+      <figcaption>약 2~3분 · 한국어 내레이션과 자막. 소리 없이 자막만 봐도 돼요</figcaption>
+    </figure>
+    <section class="todo" data-num="P1-4">
+      <h2 class="sec">이번 주 해 볼 일 <span class="tcount"></span></h2>
+      <ul class="checks">
+        <li><button type="button" class="ck" data-i="0" aria-pressed="false">
+          <span class="box" aria-hidden="true"></span>
+          <span class="cbody"><span class="ctag">놀이</span><span class="ct">무궁화 꽃이 피었습니다 5판 하기</span><span class="ctip">아이도 술래를 해 봐요</span><span class="cdate"></span></span>
+        </button></li>
+        <li><button type="button" class="ck" data-i="1" aria-pressed="false">
+          <span class="box" aria-hidden="true"></span>
+          <span class="cbody"><span class="ctag">놀이</span><span class="ct">얼음 춤 하기 (노래 멈추면 얼음)</span><span class="ctip">익숙해지면 '느린 노래는 천천히' 규칙 더하기</span><span class="cdate"></span></span>
+        </button></li>
+        <li><button type="button" class="ck" data-i="2" aria-pressed="false">
+          <span class="box" aria-hidden="true"></span>
+          <span class="cbody"><span class="ctag">놀이</span><span class="ct">반대로 하기: '머리' 하면 발 만지기</span><span class="ctip">처음엔 그대로 따라 하기로 시작</span><span class="cdate"></span></span>
+        </button></li>
+        <li><button type="button" class="ck" data-i="3" aria-pressed="false">
+          <span class="box" aria-hidden="true"></span>
+          <span class="cbody"><span class="ctag">습관</span><span class="ct">이번 주 3일 이상, 하루 5~10분 멈춰 놀이</span><span class="cdate"></span></span>
+        </button></li>
+        <li><button type="button" class="ck" data-i="4" aria-pressed="false">
+          <span class="box" aria-hidden="true"></span>
+          <span class="cbody"><span class="ctag">관찰</span><span class="ct">아이가 참고 기다린 순간 하나 메모하기</span><span class="ctip">'○○ 할 때 기다렸어요'</span><span class="cdate"></span></span>
+        </button></li></ul>
+      <details class="memo"><summary>메모<span class="mdot" hidden> ●</span></summary>
+        <textarea rows="3" placeholder="해 보면서 본 아이 모습, 새로 한 말을 적어 두세요. 자동으로 저장돼요." aria-label="메모"></textarea>
+        <span class="msaved" aria-live="polite"></span></details>
+    </section>
+    <div class="notes">
+      <h2 class="sec">정리 노트</h2>
+      <section class="note">
+        <h3>하고 싶은 걸 잠깐 참는 힘</h3>
+        <div class="vis">하고 싶은 걸 잠깐 멈추고, 규칙을 기억하고, 바꿔 생각하는 힘 = <span class='hl'>실행 기능</span> (뇌의 관제탑)</div>
+        <p>'뛰고 싶지만 멈추기', '먼저 손들고 말하기'. 이렇게 하고 싶은 걸 잠깐 참는 힘이 있어요. 이 힘을 '실행 기능'이라고 불러요. 뇌가 생각과 행동을 조절하는 관제탑이죠. 3~5살은 이 관제탑이 빠르게 자라는 때예요. 그리고 가장 좋은 연습은 놀이예요.</p>
+      </section>
+      <section class="note">
+        <h3>관제탑의 세 가지 일</h3>
+        <div class="vis"><ol><li><b>멈추기</b>: 하고 싶은 걸 참기</li><li><b>기억하기</b>: 규칙을 머릿속에 들고 있기</li><li><b>바꾸기</b>: 규칙이 바뀌면 따라 바꾸기</li></ol></div>
+        <p>관제탑이 하는 일은 세 가지예요. 멈추기, 기억하기, 바꾸기. 오늘 볼 세 가지 놀이는 이 세 가지를 하나씩 연습해요.</p>
+      </section>
+      <section class="note">
+        <h3>놀이 ① 무궁화 꽃이 피었습니다</h3>
+        <div class="vis">술래가 돌아보면 <b>멈추기</b>. 처음엔 천천히 말하고, 익숙해지면 빠르게·느리게 섞기</div>
+        <p>첫째, 무궁화 꽃이 피었습니다. 술래가 돌아보는 순간 멈춰야 해요. 달려가고 싶은 마음을 꾹 참는 것, 바로 멈추기 연습이에요. 처음엔 천천히 말하고, 익숙해지면 빠르게, 느리게 섞어 보세요.</p>
+      </section>
+      <section class="note">
+        <h3>놀이 ② 얼음 춤</h3>
+        <div class="vis">노래가 나오면 춤, 멈추면 <b>얼음</b>. 다음엔 '느린 노래는 천천히, 빠른 노래는 빠르게' 규칙 더하기</div>
+        <p>둘째, 얼음 춤. 노래가 나오면 춤추고, 노래가 멈추면 얼음! 익숙해지면 규칙을 하나 더해요. 느린 노래엔 천천히, 빠른 노래엔 빠르게. 규칙 두 개를 머릿속에 들고 있어야 하니, 기억하기 연습이 돼요.</p>
+      </section>
+      <section class="note">
+        <h3>놀이 ③ 반대로 하기</h3>
+        <div class="vis">'머리'라고 하면 <b>발</b>, '발'이라고 하면 <b>머리</b>를 만지기. 처음엔 그대로 따라 하기로 시작</div>
+        <p>셋째, 반대로 하기. 처음엔 '머리' 하면 머리를 만지는 그대로 놀이로 시작해요. 그다음 규칙을 바꿔요. 이제 '머리' 하면 발을, '발' 하면 머리를 만지기! 습관을 누르고 새 규칙을 따르는 것, 바꾸기 연습이에요. 틀려도 깔깔 웃으면 돼요.</p>
+      </section>
+      <section class="note">
+        <h3>잘 되는 요령</h3>
+        <div class="vis"><ul><li>쉽게 시작해서 조금씩 어렵게</li><li>틀려도 꾸중 없이, 역할 바꿔 아이도 술래 해 보기</li><li>하루 5~10분, 짧고 즐겁게</li></ul></div>
+        <p>요령은 쉽게 시작해서 조금씩 어렵게 하는 거예요. 너무 어려우면 재미가 없어져요. 틀려도 혼내지 마세요. 아이가 술래가 되어 엄마 아빠를 멈추게 하는 것도 좋은 연습이에요. 하루 5분에서 10분, 짧고 즐겁게. 웃음이 나올 때 뇌는 가장 잘 배워요.</p>
+      </section>
+      <section class="note">
+        <h3>세 줄 요약</h3>
+        <div class="vis"><ol><li>참는 힘(실행 기능) = 멈추기 · 기억하기 · 바꾸기</li><li>무궁화 꽃 · 얼음 춤 · 반대로 하기</li><li>쉽게 시작, 틀려도 웃으며, 하루 5~10분</li></ol></div>
+        <p>정리해요. 첫째, 참는 힘은 멈추기, 기억하기, 바꾸기 세 가지예요. 둘째, 무궁화 꽃, 얼음 춤, 반대로 하기로 놀면서 연습해요. 셋째, 쉽게 시작하고, 틀려도 웃으며, 하루 5분에서 10분이면 충분해요. 아래 '이번 주 해 볼 일'을 하나씩 체크해 보세요.</p>
+      </section>
+    </div>
+    <p class="src">참고: 하버드대 아동발달센터(Center on the Developing Child) '실행 기능을 키우는 나이별 활동' (3~5세: 노래·동작 멈춤 놀이) · Ponitz 외 (2009) 머리-발-무릎-어깨(HTKS) 과제와 유아 자기조절 연구</p>
+  </article>
+  <article class="lesson" data-lesson="P1-5" hidden>
+    <a class="back" href="#">← 성장 가이드 처음으로</a>
+    <header class="lhead">
+      <div class="eyebrow"><span class="num">P1-5</span><span class="chip">만 3세 후반</span><span class="chip st" data-st="P1-5"></span></div>
+      <h2>'똑똑하네' 대신 · '끝까지 해 봤구나'</h2>
+      <p class="sub">어려운 일에 다시 도전하게 만드는 칭찬</p>
+    </header>
+    <figure class="player">
+      <div class="vbox">
+        <div class="vwrap"><video playsinline preload="metadata" poster="posters/P1-5-praise.jpg" src="videos/P1-5-praise.mp4"></video><div class="vskip" aria-hidden="true"></div></div>
+        <div class="vbar"><button type="button" class="vpp" aria-label="재생">▶</button><input type="range" class="vseek" min="0" max="1000" value="0" aria-label="재생 위치"><span class="vt">0:00</span><button type="button" class="vfs" aria-label="전체 화면">⛶</button></div>
+      </div>
+      <figcaption>약 2~3분 · 한국어 내레이션과 자막. 소리 없이 자막만 봐도 돼요</figcaption>
+    </figure>
+    <section class="todo" data-num="P1-5">
+      <h2 class="sec">이번 주 해 볼 일 <span class="tcount"></span></h2>
+      <ul class="checks">
+        <li><button type="button" class="ck" data-i="0" aria-pressed="false">
+          <span class="box" aria-hidden="true"></span>
+          <span class="cbody"><span class="ctag">습관</span><span class="ct">하루에 과정 칭찬 세 번 하기 (노력 · 방법 · 선택)</span><span class="ctip">'○○부터 했구나'처럼 본 그대로</span><span class="cdate"></span></span>
+        </button></li>
+        <li><button type="button" class="ck" data-i="1" aria-pressed="false">
+          <span class="box" aria-hidden="true"></span>
+          <span class="cbody"><span class="ctag">습관</span><span class="ct">'똑똑하네 · 최고야'를 과정 칭찬으로 바꿔 말해 보기</span><span class="cdate"></span></span>
+        </button></li>
+        <li><button type="button" class="ck" data-i="2" aria-pressed="false">
+          <span class="box" aria-hidden="true"></span>
+          <span class="cbody"><span class="ctag">놀이</span><span class="ct">조금 어려운 퍼즐이나 블록에 함께 도전하기</span><span class="ctip">다 못 해도 '아직'으로 마무리</span><span class="cdate"></span></span>
+        </button></li>
+        <li><button type="button" class="ck" data-i="3" aria-pressed="false">
+          <span class="box" aria-hidden="true"></span>
+          <span class="cbody"><span class="ctag">습관</span><span class="ct">안 됐을 때 '아직 안 됐구나, 다른 방법 해 볼까?' 말하기</span><span class="cdate"></span></span>
+        </button></li>
+        <li><button type="button" class="ck" data-i="4" aria-pressed="false">
+          <span class="box" aria-hidden="true"></span>
+          <span class="cbody"><span class="ctag">관찰</span><span class="ct">아이가 포기하지 않고 다시 해 본 순간 메모하기</span><span class="cdate"></span></span>
+        </button></li></ul>
+      <details class="memo"><summary>메모<span class="mdot" hidden> ●</span></summary>
+        <textarea rows="3" placeholder="해 보면서 본 아이 모습, 새로 한 말을 적어 두세요. 자동으로 저장돼요." aria-label="메모"></textarea>
+        <span class="msaved" aria-live="polite"></span></details>
+    </section>
+    <div class="notes">
+      <h2 class="sec">정리 노트</h2>
+      <section class="note">
+        <h3>어떤 칭찬이 도전하게 할까?</h3>
+        <div class="vis"><div class='mid'>A "와, 똑똑하네!"  vs  B "끝까지 해 봤구나!"</div></div>
+        <p>아이가 퍼즐을 다 맞췄어요. 두 가지 칭찬이 있어요. A는 '와, 똑똑하네!', B는 '여러 번 해 보더니 끝까지 맞췄구나!' 다음에 더 어려운 퍼즐에 도전하게 만드는 칭찬은 어느 쪽일까요?</p>
+      </section>
+      <section class="note">
+        <h3>연구에서 본 차이</h3>
+        <div class="vis"><ul><li>'똑똑하다' 칭찬을 들은 아이: 실패하기 싫어 <b>쉬운 문제</b>를 고르기 쉬움</li><li>'노력·방법' 칭찬을 들은 아이: <b>어려운 문제</b>에 도전, 틀려도 더 오래 버팀</li><li>1~3살 때 과정 칭찬을 많이 들은 아이는 7~8살에 '노력하면 는다'고 믿는 경향</li></ul></div>
+        <p>한 실험에서 '똑똑하다'는 칭찬을 들은 아이들은 다음 문제로 쉬운 것을 골랐어요. '열심히 했구나'처럼 과정을 칭찬받은 아이들은 어려운 문제를 골랐고, 틀려도 더 오래 버텼어요. 또 다른 연구에서는 한두 살 때 과정 칭찬을 많이 들은 아이가 일고여덟 살에 '노력하면 는다'고 믿었어요.</p>
+      </section>
+      <section class="note">
+        <h3>과정 칭찬 = 본 것을 그대로 말하기</h3>
+        <div class="vis"><b>무엇을 했는지</b> 구체적으로: 노력('끝까지 했네') · 방법('모서리부터 맞췄구나') · 선택('어려운 걸 골랐네')</div>
+        <p>과정 칭찬은 어렵지 않아요. 아이가 한 일을 본 그대로 말해 주면 돼요. '모서리부터 맞췄구나', '안 되니까 돌려서 해 봤네'처럼 방법을 말해 줘요. '어려운 걸 골랐네!'처럼 도전한 선택을 칭찬하는 것도 좋아요.</p>
+      </section>
+      <section class="note">
+        <h3>잘 안 됐을 때는 '아직'</h3>
+        <div class="vis">"못 하네" 대신 <span class='hl'>"아직 안 됐구나. 다른 방법 해 볼까?"</span></div>
+        <p>잘 안 됐을 때가 더 중요해요. '못 하네' 대신 '아직 안 됐구나'라고 말해요. 그리고 '다른 방법 해 볼까?' 하고 함께 방법을 찾아요. '아직'이라는 말 하나로 실패가 끝이 아니라 중간이 돼요.</p>
+      </section>
+      <section class="note">
+        <h3>흔한 실수</h3>
+        <div class="vis"><ul><li>비교 칭찬: '형보다 잘하네' ✗</li><li>뭐든 '최고야!' 남발 ✗ (말이 가벼워짐)</li><li>칭찬 대신 보상 거래: '하면 사탕 줄게' ✗</li></ul></div>
+        <p>흔한 실수 세 가지. 첫째, '형보다 잘하네' 같은 비교 칭찬이에요. 둘째, 뭐든 '최고야!' 하고 넘어가면 칭찬이 가벼워져요. 셋째, '하면 사탕 줄게' 같은 거래는 칭찬을 대신하지 못해요.</p>
+      </section>
+      <section class="note">
+        <h3>세 줄 요약</h3>
+        <div class="vis"><ol><li>'똑똑하네'보다 '끝까지 해 봤구나'</li><li>한 일을 본 그대로: 노력 · 방법 · 선택</li><li>안 될 땐 '아직', 비교 · 거래는 빼기</li></ol></div>
+        <p>정리해요. 첫째, '똑똑하네'보다 '끝까지 해 봤구나'. 둘째, 아이가 한 노력과 방법을 본 그대로 말해 주기. 셋째, 잘 안 될 땐 '아직', 비교와 거래는 빼기. 아래 '이번 주 해 볼 일'을 하나씩 체크해 보세요.</p>
+      </section>
+    </div>
+    <p class="src">참고: Mueller &amp; Dweck (1998) 지능 칭찬과 노력 칭찬 실험, Journal of Personality and Social Psychology · Gunderson 외 (2013) 1~3세 때 부모의 과정 칭찬과 7~8세 마음가짐, Child Development</p>
+  </article>
+  <article class="lesson" data-lesson="P1-6" hidden>
+    <a class="back" href="#">← 성장 가이드 처음으로</a>
+    <header class="lhead">
+      <div class="eyebrow"><span class="num">P1-6</span><span class="chip">만 3세 후반</span><span class="chip st" data-st="P1-6"></span></div>
+      <h2>떼쓸 때 · 마음은 받아 주고, 행동은 단호하게</h2>
+      <p class="sub">오은영 박사가 강조하는 원칙을 참고했어요</p>
+    </header>
+    <figure class="player">
+      <div class="vbox">
+        <div class="vwrap"><video playsinline preload="metadata" poster="posters/P1-6-tantrum.jpg" src="videos/P1-6-tantrum.mp4"></video><div class="vskip" aria-hidden="true"></div></div>
+        <div class="vbar"><button type="button" class="vpp" aria-label="재생">▶</button><input type="range" class="vseek" min="0" max="1000" value="0" aria-label="재생 위치"><span class="vt">0:00</span><button type="button" class="vfs" aria-label="전체 화면">⛶</button></div>
+      </div>
+      <figcaption>약 2~3분 · 한국어 내레이션과 자막. 소리 없이 자막만 봐도 돼요</figcaption>
+    </figure>
+    <section class="todo" data-num="P1-6">
+      <h2 class="sec">이번 주 해 볼 일 <span class="tcount"></span></h2>
+      <ul class="checks">
+        <li><button type="button" class="ck" data-i="0" aria-pressed="false">
+          <span class="box" aria-hidden="true"></span>
+          <span class="cbody"><span class="ctag">습관</span><span class="ct">떼쓸 때 먼저 숨 세 번 고르기</span><span class="ctip">부모가 먼저 차분해지기</span><span class="cdate"></span></span>
+        </button></li>
+        <li><button type="button" class="ck" data-i="1" aria-pressed="false">
+          <span class="box" aria-hidden="true"></span>
+          <span class="cbody"><span class="ctag">습관</span><span class="ct">'○○ 하고 싶었구나. 그래도 ○○는 안 돼' 한 문장으로 말하기</span><span class="ctip">마음 받아 주기 + 행동 단호하게</span><span class="cdate"></span></span>
+        </button></li>
+        <li><button type="button" class="ck" data-i="2" aria-pressed="false">
+          <span class="box" aria-hidden="true"></span>
+          <span class="cbody"><span class="ctag">할 일</span><span class="ct">나가기 전에 '오늘은 ○○만 사는 날' 약속하기</span><span class="cdate"></span></span>
+        </button></li>
+        <li><button type="button" class="ck" data-i="3" aria-pressed="false">
+          <span class="box" aria-hidden="true"></span>
+          <span class="cbody"><span class="ctag">놀이</span><span class="ct">울음이 가라앉은 뒤 '속상해'를 말로 해 보는 연습</span><span class="ctip">인형 놀이로 해 보면 쉬워요</span><span class="cdate"></span></span>
+        </button></li>
+        <li><button type="button" class="ck" data-i="4" aria-pressed="false">
+          <span class="box" aria-hidden="true"></span>
+          <span class="cbody"><span class="ctag">관찰</span><span class="ct">떼가 자주 나오는 때(배고플 때, 졸릴 때 등) 메모하기</span><span class="cdate"></span></span>
+        </button></li></ul>
+      <details class="memo"><summary>메모<span class="mdot" hidden> ●</span></summary>
+        <textarea rows="3" placeholder="해 보면서 본 아이 모습, 새로 한 말을 적어 두세요. 자동으로 저장돼요." aria-label="메모"></textarea>
+        <span class="msaved" aria-live="polite"></span></details>
+    </section>
+    <div class="notes">
+      <h2 class="sec">정리 노트</h2>
+      <section class="note">
+        <h3>마트에서 드러누웠을 때</h3>
+        <div class="vis">떼쓰기는 4살 무렵 흔한 일. 아직 <b>감정을 말로 다루는 힘</b>이 자라는 중이라서</div>
+        <p>마트에서 장난감을 사 달라며 바닥에 드러누운 아이. 한 번쯤 겪어 보셨죠? 떼쓰기는 이 나이에 흔한 일이에요. 속상한 마음을 아직 말로 다루지 못해서 몸으로 터지는 거예요. 오늘은 오은영 박사가 강조하는 원칙을 참고해, 떼쓸 때 부모가 할 일을 순서대로 봐요.</p>
+      </section>
+      <section class="note">
+        <h3>핵심: 마음과 행동을 나눠서</h3>
+        <div class="vis"><div class='mid'>마음 → <span class='hl'>받아 준다</span> "갖고 싶었구나"<br>행동 → <span class='hl'>단호하게</span> "그래도 오늘은 안 사"</div></div>
+        <p>핵심은 마음과 행동을 나눠서 다루는 거예요. 갖고 싶은 마음은 받아 줘요. '저 자동차가 정말 갖고 싶었구나.' 하지만 행동은 단호하게. '그래도 오늘은 안 사. 약속한 거야.'</p>
+      </section>
+      <section class="note">
+        <h3>순서: 멈추고 · 짧게 · 기다리고 · 안아 주기</h3>
+        <div class="vis"><ol><li>부모가 먼저 <b>숨 고르기</b></li><li><b>짧고 낮고 단호하게</b> 한 문장</li><li>안전한 곳에서 곁에 있으며 <b>기다리기</b> (요구는 들어주지 않음)</li><li>가라앉으면 <b>안아 주고</b>, 말로 하는 법 알려 주기</li></ol></div>
+        <p>첫째, 부모가 먼저 멈추고 숨을 골라요. 부모가 화를 내면 아이는 더 크게 터져요. 둘째, 짧고 낮고 단호한 목소리로 한 문장만 말해요. 길게 설명하면 들리지 않아요. 셋째, 안전한 곳으로 옮겨 곁에서 기다려요. 이때 떼를 쓴다고 사 주지는 않아요. 넷째, 울음이 가라앉으면 안아 주고, '속상해, 갖고 싶어'라고 말로 하는 법을 알려 줘요.</p>
+      </section>
+      <section class="note">
+        <h3>때리거나 던질 때는 바로 멈추게</h3>
+        <div class="vis">다치게 하는 행동은 <b>손을 잡거나 뒤에서 안아</b> 바로 멈추게. "때리는 건 안 돼." 체벌 · 소리 지르기 · 겁주기는 하지 않기</div>
+        <p>때리거나 물건을 던지면 기다리지 않아요. 손을 잡거나 뒤에서 꼭 안아서 바로 멈추게 해요. '때리는 건 안 돼.' 낮은 목소리로 짧게 말해요. 때리기, 소리 지르기, 두고 간다고 겁주기는 하지 않아요. 미국소아과학회도 체벌은 효과가 없다고 해요.</p>
+      </section>
+      <section class="note">
+        <h3>떼쓰기 전에 미리</h3>
+        <div class="vis"><ul><li>나가기 전에 약속: "오늘은 우유만 사는 날이야"</li><li>배고픔 · 졸림 피하기</li><li>선택권 주기: "빨간 컵, 파란 컵 중에 뭐?"</li></ul></div>
+        <p>떼쓰기는 미리 줄일 수도 있어요. 나가기 전에 '오늘은 우유만 사는 날이야' 하고 약속해요. 배고프거나 졸릴 때는 떼가 쉽게 터지니 그 시간은 피해요. 작은 일은 '빨간 컵, 파란 컵 중에 뭐?'처럼 아이가 고르게 해 주세요.</p>
+      </section>
+      <section class="note">
+        <h3>세 줄 요약</h3>
+        <div class="vis"><ol><li>마음은 받아 주고, 행동은 단호하게</li><li>숨 고르기 → 짧게 → 기다리기 → 안아 주기</li><li>때리는 건 바로 멈추게, 체벌은 하지 않기</li></ol></div>
+        <p>정리해요. 첫째, 마음은 받아 주고 행동은 단호하게. 둘째, 숨 고르고, 짧게 말하고, 기다리고, 안아 주기. 셋째, 다치게 하는 행동은 바로 멈추게 하고, 체벌은 하지 않아요. 아래 '이번 주 해 볼 일'을 하나씩 체크해 보세요.</p>
+      </section>
+    </div>
+    <p class="src">참고: 오은영, 『못 참는 아이 욱하는 부모』 · 『어떻게 말해줘야 할까』 (원칙 참고) · 미국소아과학회(AAP) 'Effective Discipline to Raise Healthy Children' (2018, 체벌 · 언어폭력 반대)</p>
+  </article>
+</div>
+<script>
+{
+const D = {"pub":true,"birth":"","school":"","periods":[{"id":"P1","from":42,"to":47,"name":"만 3세 후반","theme":"말이 문장이 되고, 상상 놀이가 커지는 때","events":[{"t":"6차 영유아 건강검진","from":42,"to":48},{"t":"3차 영유아 구강검진","from":42,"to":53}]},{"id":"P2","from":48,"to":53,"name":"만 4세 전반","theme":"'왜?'가 폭발하고, 규칙 있는 놀이를 시작하는 때","events":[]},{"id":"P3","from":54,"to":59,"name":"만 4세 후반","theme":"소리와 글자에 관심이 생기는 때","events":[{"t":"7차 영유아 건강검진","from":54,"to":60},{"t":"4차 영유아 구강검진","from":54,"to":65}]},{"id":"P4","from":60,"to":65,"name":"만 5세 전반","theme":"손끝이 야무지고, 셈을 놀이로 하는 때","events":[]},{"id":"P5","from":66,"to":71,"name":"만 5세 후반","theme":"스스로 계획하고 돌아보는 때","events":[{"t":"8차 영유아 건강검진","from":66,"to":71}]},{"id":"P6","from":72,"to":83,"name":"만 6세 (입학 준비)","theme":"초등학교 입학을 준비하는 때","events":[]}],"lessons":[{"num":"P1-1","title":"지금 시기 한눈에 · 42~47개월 발달 지도","n":5,"checks":["6차 영유아 건강검진 예약하기","3차 구강검진(치과)도 함께 예약하기","'오늘 뭐 했어?' 물어보고, 몇 낱말 문장으로 대답하는지 들어 보기","공 주고받기 놀이 10번 해 보기","역할놀이 한 번 함께 하기 (식당 · 병원 · 소방관)"]},{"num":"P1-2","title":"키가 자라는 세 가지 · 잠 · 뛰기 · 밥","n":5,"checks":["5일 동안 같은 시각에 재우기","잠들기 1시간 전 화면 끄기","하루 1시간 숨차게 뛰어놀기 (3일 이상)","단 음료 · 주스 대신 물이나 우유 주기","아침에 키 · 몸무게 재서 첫 화면 '키 기록'에 적기"]},{"num":"P1-3","title":"대화하며 책 읽기 · 묻고 · 받고 · 늘리고 · 다시","n":5,"checks":["하루 10~15분 함께 그림책 읽기 (5일)","한 장면에서 '묻고 · 받고 · 늘리고 · 다시' 한 바퀴 해 보기","'다음엔 어떻게 될까?' 질문 한 번 하기","책 이야기를 아이의 경험과 이어 보기","아이가 처음 쓴 새 낱말 하나 메모하기"]},{"num":"P1-4","title":"멈춰! 놀이로 키우는 · 참는 힘","n":5,"checks":["무궁화 꽃이 피었습니다 5판 하기","얼음 춤 하기 (노래 멈추면 얼음)","반대로 하기: '머리' 하면 발 만지기","이번 주 3일 이상, 하루 5~10분 멈춰 놀이","아이가 참고 기다린 순간 하나 메모하기"]},{"num":"P1-5","title":"'똑똑하네' 대신 · '끝까지 해 봤구나'","n":5,"checks":["하루에 과정 칭찬 세 번 하기 (노력 · 방법 · 선택)","'똑똑하네 · 최고야'를 과정 칭찬으로 바꿔 말해 보기","조금 어려운 퍼즐이나 블록에 함께 도전하기","안 됐을 때 '아직 안 됐구나, 다른 방법 해 볼까?' 말하기","아이가 포기하지 않고 다시 해 본 순간 메모하기"]},{"num":"P1-6","title":"떼쓸 때 · 마음은 받아 주고, 행동은 단호하게","n":5,"checks":["떼쓸 때 먼저 숨 세 번 고르기","'○○ 하고 싶었구나. 그래도 ○○는 안 돼' 한 문장으로 말하기","나가기 전에 '오늘은 ○○만 사는 날' 약속하기","울음이 가라앉은 뒤 '속상해'를 말로 해 보는 연습","떼가 자주 나오는 때(배고플 때, 졸릴 때 등) 메모하기"]}]};
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const pad = n => String(n).padStart(2, '0');
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+const LP = D.pub ? 'kidspub:' : 'kids:';
+if (D.pub) {
+  try { D.birth = localStorage.getItem(LP + 'birth') || ''; } catch (e) {}
+  const y0 = new Date().getFullYear(), sy = $('#sy'), sm = $('#sm');
+  for (let y = y0; y >= y0 - 9; y--) sy.add(new Option(y + '년', y)); for (let m = 1; m <= 12; m++) sm.add(new Option(m + '월', m));
+  // 고르는 즉시 '지금 몇 개월'을 보여 줘서 잘못 고른 것을 바로 알아채게 한다. 미래 날짜는 막는다
+  const lo = D.periods[0].from, hi = D.periods[D.periods.length - 1].to, nd = new Date();
+  const check = () => { const go = $('#sgo'), pv = $('#sprev');
+    if (!sy.value || !sm.value) { go.disabled = true; pv.className = 'sprev'; pv.textContent = '해와 달을 모두 골라 주세요.'; return; }
+    const m = (nd.getFullYear() - sy.value) * 12 + (nd.getMonth() + 1 - sm.value);
+    if (m < 0) { go.disabled = true; pv.className = 'sprev bad'; pv.textContent = '아직 오지 않은 날짜예요. 다시 골라 주세요.'; return; }
+    go.disabled = false; pv.className = 'sprev ok';
+    pv.innerHTML = sy.value + '년 ' + sm.value + '월생 → 지금 <b>' + m + '개월</b> (만 ' + Math.floor(m / 12) + '세 ' + (m % 12) + '개월). 맞으면 시작을 눌러 주세요.' +
+      (m < lo || m > hi ? '<br><span class="bad">이 가이드는 ' + lo + '~' + hi + '개월 아이용이라 지금 나이에 꼭 맞지 않을 수 있어요.</span>' : ''); };
+  sy.addEventListener('change', check); sm.addEventListener('change', check);
+  $('#sform').addEventListener('submit', e => { e.preventDefault(); check(); if ($('#sgo').disabled) return; try { localStorage.setItem(LP + 'birth', sy.value + '-' + pad(sm.value)); } catch (er) {} location.hash = ''; location.reload(); });
+  $('#chgbirth').addEventListener('click', () => { if (D.birth) { const [a, b] = D.birth.split('-'); sy.value = +a; sm.value = +b; } check(); $('#scancel').hidden = false; $('#setup').hidden = false; $('.home').hidden = true; window.scrollTo(0, 0); });
+  $('#scancel').addEventListener('click', () => { $('#setup').hidden = true; $('.home').hidden = false; });
+  if (!D.birth) { $('#setup').hidden = false; $('.home').hidden = true; D.birth = (y0 - 4) + '-01'; D.noBirth = true; }
+  const [b0] = D.birth.split('-').map(Number); D.school = (b0 + 7) + '-03';   // 초등 입학: 태어난 해 + 7년 3월
+  $('#childlbl').textContent = '지금 우리 아이 (' + b0 + '년 ' + (+D.birth.split('-')[1]) + '월생)';
+}
+const [by, bm] = D.birth.split('-').map(Number);
+const now = new Date(), months = (now.getFullYear() - by) * 12 + (now.getMonth() + 1 - bm);
+const ym = m => { const t = by * 12 + (bm - 1) + m; return Math.floor(t / 12) + '.' + (t % 12 + 1); };
+const [sy, sm] = D.school.split('-').map(Number), toSchool = (sy - now.getFullYear()) * 12 + (sm - now.getMonth() - 1);
+const cur = D.periods.find(p => months >= p.from && months <= p.to) || D.periods[months < D.periods[0].from ? 0 : D.periods.length - 1];
+
+// ---- 나이와 시기 ----
+$('#months').textContent = months + '개월';
+$('#agetxt').textContent = '만 ' + Math.floor(months / 12) + '세 ' + (months % 12) + '개월';
+$('#pnow').innerHTML = '지금 시기 <strong>' + cur.id + ' · ' + cur.name + '</strong> (' + cur.from + '~' + cur.to + '개월, ' + ym(cur.from) + '~' + ym(cur.to) + ')<br>' + cur.theme;
+$('#stschool').textContent = Math.max(0, toSchool) + '개월';
+if (months < D.periods[0].from || months > D.periods[D.periods.length - 1].to) $('#pnow').innerHTML += '<br><b>이 가이드는 ' + D.periods[0].from + '~' + D.periods[D.periods.length - 1].to + '개월 아이를 위한 내용이라, 지금 나이에 꼭 맞지 않을 수 있어요.</b>';
+$$('.unit').forEach(u => { if (u.dataset.per === cur.id) { u.open = true; u.classList.add('cur'); } });
+
+// ---- 검진 일정: 지금 시기와 다음 시기 ----
+const evs = []; D.periods.forEach(p => p.events.forEach(e => { if (!evs.some(x => x.t === e.t)) evs.push(e); }));
+$('#evs').innerHTML = evs.filter(e => e.to >= months - 3 && e.from <= months + 14).map(e => {
+  const st = months > e.to ? ['past', '지남'] : months >= e.from ? ['now', '지금 받을 때'] : ['soon', (e.from - months) + '개월 뒤'];
+  const span = e.to - e.from || 1, l = (Math.max(e.from, months - 3) - e.from) / span;
+  return '<li class="ev"><span class="et">' + e.t + '</span><span class="es ' + st[0] + '">' + st[1] + '</span><span class="ed">' + e.from + '~' + e.to + '개월 · ' + ym(e.from) + ' ~ ' + ym(e.to) + ' 무렵</span>' +
+    '<span class="bar"><i style="left:0;width:' + Math.min(100, Math.max(0, (months - e.from) / span * 100)) + '%"></i></span></li>';
+}).join('') || '<li class="hint">가까운 검진이 없어요.</li>';
+
+// ---- 저장소 ----
+let dbp = null; const local = {
+  get(k) { try { return JSON.parse(localStorage.getItem(LP + k)); } catch (e) { return null; } },
+  set(k, v) { try { if (v === null) localStorage.removeItem(LP + k); else localStorage.setItem(LP + k, JSON.stringify(v)); } catch (e) {} } };
+const checks = {};   // { 'P1-1': { done: {i: date}, memo } }
+const growth = {};   // { '2026-12-13': { date, cm, kg } }
+const seen = {};     // { 'P1-1': { date } }  영상을 끝까지(90% 이상) 본 날
+// 배포판: 기록은 이 기기에만 저장한다. 저장소(db)는 영상 요청(requests)에만 쓴다
+const reqdb = (window.claude && window.claude.use) ? window.claude.use('db').catch(() => null) : Promise.resolve(null);
+function save(path, val) {
+  local.set(path, val);
+  if (dbp) dbp.then(db => { if (db) return (val === null ? db.doc(path).delete() : db.doc(path).set(val)); }).catch(() => {});
+}
+
+// ---- 체크 ----
+const st = num => { const L = D.lessons.find(l => l.num === num), c = checks[num], n = c ? Object.keys(c.done || {}).length : 0; return { n, all: L ? L.n : 0 }; };
+function paint() {
+  $$('.todo').forEach(t => { const num = t.dataset.num, c = checks[num] || { done: {} };
+    t.querySelectorAll('.ck').forEach(b => { const d = (c.done || {})[b.dataset.i]; b.setAttribute('aria-pressed', d ? 'true' : 'false'); b.querySelector('.cdate').textContent = d ? d + ' 해 봤어요' : ''; });
+    const s = st(num); t.querySelector('.tcount').textContent = s.n + '/' + s.all;
+    const ta = t.querySelector('textarea'); if (document.activeElement !== ta) ta.value = c.memo || ''; t.querySelector('.mdot').hidden = !c.memo; });
+  $$('[data-st]').forEach(e => { const s = st(e.dataset.st); e.className = 'chip st' + (s.n >= s.all && s.all ? ' ok' : s.n ? ' doing' : '');
+    e.textContent = s.all && s.n >= s.all ? '다 해 봤어요' : s.n ? s.n + '/' + s.all + ' 체크' : ''; });
+  let pc = 0, pa = 0, done = 0; D.lessons.forEach(l => { const s = st(l.num); if (s.all && s.n >= s.all) done++; if (l.num.startsWith(cur.id + '-')) { pc += s.n; pa += s.all; } });
+  $('#stcheck').textContent = pc + '/' + pa; $('#stdone').textContent = done + '/' + D.lessons.length;
+  $$('[data-uc]').forEach(e => { const ls = D.lessons.filter(l => l.num.startsWith(e.dataset.uc + '-')); e.textContent = ls.length ? ls.filter(l => { const s = st(l.num); return s.n >= s.all; }).length + '/' + ls.length : ''; });
+  // 오늘 볼 강의: 아직 안 본 첫 강의 → 다 봤으면 다 체크하지 않은 첫 강의
+  const next = D.lessons.find(l => !seen[l.num]) || D.lessons.find(l => { const s = st(l.num); return s.n < s.all; }) || D.lessons[D.lessons.length - 1];
+  if (next) { $('#ctatoday').href = '#' + next.num; $('#ctatoday .ctxt').textContent = next.num + ' ' + next.title; }
+  $$('[data-seen]').forEach(e => { const w = seen[e.dataset.seen]; e.hidden = !w; e.textContent = w ? '✓ 영상 봤어요 · ' + w.date : ''; e.closest('.item').classList.toggle('seen', !!w); });
+  $$('.item').forEach(a => a.classList.toggle('is-today', !!next && a.getAttribute('href') === '#' + next.num));
+}
+$$('.todo').forEach(t => { const num = t.dataset.num;
+  t.querySelectorAll('.ck').forEach(b => b.addEventListener('click', () => {
+    const c = checks[num] = checks[num] || { done: {} }; c.done = Object.assign({}, c.done);
+    if (c.done[b.dataset.i]) delete c.done[b.dataset.i]; else c.done[b.dataset.i] = today();
+    save('checks/' + num, c); paint(); }));
+  const ta = t.querySelector('textarea'), ms = t.querySelector('.msaved'); let tm = null;
+  ta.addEventListener('input', () => { clearTimeout(tm); ms.textContent = '';
+    tm = setTimeout(() => { const c = checks[num] = Object.assign({ done: {} }, checks[num]); c.memo = ta.value; save('checks/' + num, c); ms.textContent = '저장됨'; t.querySelector('.mdot').hidden = !c.memo; }, 700); }); });
+
+// ---- 키 기록 ----
+function paintG() {
+  const rows = Object.values(growth).sort((a, b) => a.date < b.date ? 1 : -1);
+  $('#glist').innerHTML = rows.map(r => '<li><span class="gd"></span><b class="gc"></b><span class="gk"></span><button type="button" class="del" aria-label="지우기">×</button></li>').join('');
+  [...$('#glist').children].forEach((li, i) => { const r = rows[i]; li.querySelector('.gd').textContent = r.date; li.querySelector('.gc').textContent = r.cm + ' cm';
+    li.querySelector('.gk').textContent = r.kg ? r.kg + ' kg' : ''; li.querySelector('.del').onclick = () => { delete growth[r.date]; save('growth/' + r.date, null); paintG(); }; });
+  const g = $('#gsum');
+  if (rows.length >= 2) { const a = rows[rows.length - 1], b = rows[0], days = (new Date(b.date) - new Date(a.date)) / 864e5, diff = b.cm - a.cm;
+    if (days >= 150) { const yr = diff / days * 365; g.className = 'hint gsum' + (yr < 4 ? ' low' : ''); g.textContent = '1년으로 치면 약 ' + yr.toFixed(1) + 'cm 자라는 속도예요' + (yr < 4 ? ' · 4cm 미만이면 소아청소년과 성장 상담을 권해요' : ''); }
+    else { g.className = 'hint'; g.textContent = a.date + ' 이후 ' + diff.toFixed(1) + 'cm. 5개월 이상 기록이 쌓이면 1년 속도를 계산해요.'; } }
+}
+$('#gdate').value = today();
+$('#gform').addEventListener('submit', e => { e.preventDefault();
+  const cm = parseFloat($('#gcm').value), kg = parseFloat($('#gkg').value), date = $('#gdate').value;
+  if (!date || !(cm > 40 && cm < 200)) { $('#gsum').textContent = '키를 cm 숫자로 적어 주세요 (예: 103.5)'; return; }
+  growth[date] = { date, cm: Math.round(cm * 10) / 10 }; if (kg > 5 && kg < 100) growth[date].kg = Math.round(kg * 10) / 10;
+  save('growth/' + date, growth[date]); $('#gcm').value = ''; $('#gkg').value = ''; paintG(); });
+
+// ---- 불러오기: 이 기기 → 저장소 ----
+D.lessons.forEach(l => { const v = local.get('checks/' + l.num); if (v) checks[l.num] = v; const w = local.get('seen/' + l.num); if (w) seen[l.num] = w; });
+try { Object.keys(localStorage).filter(k => k.startsWith(LP + 'growth/')).forEach(k => { const v = local.get(k.slice(LP.length)); if (v) growth[v.date] = v; }); } catch (e) {}
+paint(); paintG();
+if (dbp) dbp.then(db => { if (!db) return;
+  return Promise.all([db.collection('checks').get().then(s => s.docs.forEach(d => { const v = d.data(); if (v) { checks[d.id.split('/').pop()] = JSON.parse(JSON.stringify(v)); local.set('checks/' + d.id.split('/').pop(), v); } })),
+    db.collection('seen').get().then(s => s.docs.forEach(d => { const v = d.data(); if (v && v.date) { const k = d.id.split('/').pop(); seen[k] = { date: v.date }; local.set('seen/' + k, seen[k]); } })),
+    db.collection('growth').get().then(s => { if (!s.metadata || !s.metadata.fromCache) Object.keys(growth).forEach(k => delete growth[k]); s.docs.forEach(d => { const v = d.data(); if (v && v.date) growth[v.date] = JSON.parse(JSON.stringify(v)); }); })])
+    .then(() => { paint(); paintG(); }); }).catch(() => {});
+
+// ---- 배포판: 지금 시기 강의가 없으면 '영상 만들기 요청' ----
+if (D.pub && !D.noBirth && !D.lessons.some(l => l.num.startsWith(cur.id + '-')) && months >= D.periods[0].from && months <= D.periods[D.periods.length - 1].to) {
+  $('#reqcard').hidden = false;
+  $('#reqtxt').textContent = cur.id + ' 시기(' + cur.name + ', ' + cur.from + '~' + cur.to + '개월) 강의가 아직 없어요. 요청하시면 이 시기 강의부터 만들어요.';
+  const msg = '아이 성장 가이드: ' + cur.id + ' 시기(' + cur.from + '~' + cur.to + '개월) 영상 만들어 주세요';
+  const sent = d => { const b = $('#reqbtn'); b.disabled = true; b.textContent = '요청했어요'; $('#reqmsg').textContent = d + ' 에 요청했어요. 새벽에 만들어지면 여기에 올라와요.'; $('#reqalt').hidden = true; };
+  const prev = local.get('req/' + cur.id); if (prev && prev.sent) sent(prev.date);
+  const wait = (p, ms) => Promise.race([p, new Promise((_, j) => setTimeout(() => j(new Error('시간 초과')), ms))]);
+  $('#reqbtn').addEventListener('click', async () => {
+    const b = $('#reqbtn'), d = today(); b.disabled = true; $('#reqmsg').textContent = '보내는 중…'; let ok = false;
+    try { const db = await wait(reqdb, 10000); if (db) { await wait(db.doc('requests/' + cur.id + '-' + Math.random().toString(36).slice(2, 10)).set({ period: cur.id, date: d }), 10000); ok = true; } } catch (e) {}
+    local.set('req/' + cur.id, { date: d, sent: ok });
+    if (ok) sent(d); else { b.disabled = false; $('#reqmsg').textContent = ''; $('#reqcopy').textContent = msg; $('#reqalt').hidden = false; } });
+  $('#reqcp').addEventListener('click', () => { try { navigator.clipboard.writeText(msg).then(() => { $('#reqcp').textContent = '복사됨'; }, () => {}); } catch (e) {} });
+}
+
+// ---- 화면 전환 (#P1-1) ----
+const home = $('.home'), arts = $$('.lesson');
+function show() { const id = location.hash.slice(1); let found = null;
+  arts.forEach(a => { const on = a.dataset.lesson === id; a.hidden = !on; if (on) found = a; else { const v = a.querySelector('video'); if (v) v.pause(); } });
+  const su = $('#setup'); if (su && found) su.hidden = true;
+  home.hidden = !!found || (!!su && !su.hidden); window.scrollTo(0, 0); }
+window.addEventListener('hashchange', show); show();
+
+// ---- 영상 (SWStudy 강의실과 같은 조작: 화면 한 번 = 정지/재생, 왼쪽·오른쪽 1/3 두 번 = 5초 이동) ----
+const fmt = t => { t = Math.floor(t || 0); return Math.floor(t / 60) + ':' + pad(t % 60); };
+$$('.vbox').forEach(b => {
+  const v = b.querySelector('video'), pp = b.querySelector('.vpp'), sk = b.querySelector('.vseek'), vt = b.querySelector('.vt'), sk5 = b.querySelector('.vskip');
+  let drag = false, wait = null, waitZone = 0, lastSkip = 0, skipZone = 0, hideT = null, total = 0;
+  const toggle = () => { if (v.paused || v.ended) v.play().catch(() => {}); else v.pause(); };
+  const zoneOf = e => { const r = v.getBoundingClientRect(), x = (e.clientX - r.left) / r.width; return x < 1 / 3 ? -1 : (x > 2 / 3 ? 1 : 0); };
+  function skip(z) { const d = z < 0 ? -5 : 5; v.currentTime = Math.max(0, Math.min((v.duration || 1e9) - 0.1, v.currentTime + d));
+    total = (skipZone === z && Date.now() - lastSkip < 700) ? total + d : d; skipZone = z; lastSkip = Date.now();
+    sk5.textContent = (total > 0 ? '앞으로 ' : '뒤로 ') + Math.abs(total) + '초'; sk5.style.left = (z < 0 ? 100 / 6 : 500 / 6) + '%'; sk5.classList.add('show');
+    clearTimeout(hideT); hideT = setTimeout(() => sk5.classList.remove('show'), 450); }
+  v.addEventListener('click', e => { const z = zoneOf(e);
+    if (z && skipZone === z && Date.now() - lastSkip < 700) { skip(z); return; }
+    if (wait && waitZone === z && z) { clearTimeout(wait); wait = null; skip(z); return; }
+    if (wait) { clearTimeout(wait); wait = null; toggle(); }
+    if (!z) { toggle(); return; }
+    waitZone = z; wait = setTimeout(() => { wait = null; toggle(); }, 250); });
+  v.addEventListener('dblclick', e => e.preventDefault());
+  pp.addEventListener('click', toggle);
+  v.addEventListener('play', () => { pp.textContent = '❚❚'; pp.setAttribute('aria-label', '정지'); });
+  v.addEventListener('pause', () => { pp.textContent = '▶'; pp.setAttribute('aria-label', '재생'); });
+  const num = b.closest('.lesson').dataset.lesson;
+  const markSeen = () => { if (seen[num] || !v.duration || v.currentTime / v.duration < 0.9) return; seen[num] = { date: today() }; save('seen/' + num, seen[num]); paint(); };
+  v.addEventListener('ended', markSeen); v.addEventListener('timeupdate', markSeen);
+  v.addEventListener('timeupdate', () => { if (!drag && v.duration) sk.value = Math.round(v.currentTime / v.duration * 1000); vt.textContent = fmt(v.currentTime); });
+  sk.addEventListener('input', () => { drag = true; if (v.duration) { v.currentTime = sk.value / 1000 * v.duration; vt.textContent = fmt(v.currentTime); } });
+  sk.addEventListener('change', () => { drag = false; });
+  b.querySelector('.vfs').addEventListener('click', () => { try { if (v.requestFullscreen) v.requestFullscreen().catch(() => {}); else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen(); } catch (e) {} });
+});
+}
+</script>
+</body></html>
