@@ -150,7 +150,7 @@ a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible,t
     <p class="hint">이 가이드는 만 3세 후반~초등 입학 전(42~83개월) 아이를 위한 내용이에요. 입력한 생년월과 기록은 <b>이 기기에만</b> 저장되고, 다른 사람에게 보이지 않아요.</p>
   </section>
   <section class="home">
-    <div class="brand"><h1>우리 아이 성장 가이드</h1><span class="ver">화면 V1.0 · 2026-12-13</span></div>
+    <div class="brand"><h1>우리 아이 성장 가이드</h1><span class="ver">화면 V1.1 · 2026-12-14</span></div>
     <div class="card">
       <div class="lblrow"><span class="label" id="childlbl">지금 우리 아이 ()</span><button type="button" class="chg" id="chgbirth">생년월 바꾸기</button></div>
       <div class="age"><b id="months">–</b><span id="agetxt"></span></div>
@@ -896,7 +896,37 @@ function show() { const id = location.hash.slice(1); let found = null;
   arts.forEach(a => { const on = a.dataset.lesson === id; a.hidden = !on; if (on) found = a; else { const v = a.querySelector('video'); if (v) v.pause(); } });
   const su = $('#setup'); if (su && found) su.hidden = true;
   home.hidden = !!found || (!!su && !su.hidden); window.scrollTo(0, 0); }
-window.addEventListener('hashchange', show); show();
+let entered = false;   // 이 페이지 안에서 목록 → 강의로 들어왔는지 (그럼 '뒤로'는 브라우저 기록 한 칸 뒤로)
+window.addEventListener('hashchange', () => { entered = !!location.hash.slice(1); show(); });
+show();
+const lessonOn = () => arts.some(a => !a.hidden);
+function goBack() {
+  if (!lessonOn()) return;
+  if (entered) { entered = false; history.back(); return; }
+  history.replaceState(null, '', location.pathname + location.search); show();
+}
+$$('.back').forEach(a => a.addEventListener('click', e => { e.preventDefault(); goBack(); }));
+
+// ---- 화면 왼쪽 끝에서 오른쪽으로 밀면 이전 화면 (휴대폰) ----
+{ let sx = 0, sy = 0, on = false, el = null;
+  const reset = () => { if (el) { el.style.transition = 'transform .2s'; el.style.transform = ''; } on = false; el = null; };
+  document.addEventListener('touchstart', e => {
+    const t = e.touches[0]; on = false;
+    if (e.touches.length !== 1 || t.clientX > 32 || !lessonOn() || e.target.closest('input,.vseek')) return;
+    sx = t.clientX; sy = t.clientY; on = true; el = arts.find(a => !a.hidden); el.style.transition = '';
+  }, { passive: true });
+  document.addEventListener('touchmove', e => {
+    if (!on) return; const t = e.touches[0], dx = t.clientX - sx, dy = Math.abs(t.clientY - sy);
+    if (dy > 40 && dy > dx) { reset(); return; }
+    if (dx > 0) el.style.transform = 'translateX(' + Math.min(dx, 160) * 0.6 + 'px)';
+  }, { passive: true });
+  document.addEventListener('touchend', e => {
+    if (!on) return; const t = e.changedTouches[0], dx = t.clientX - sx, dy = Math.abs(t.clientY - sy);
+    const go = dx > 70 && dy < dx * 0.7; reset(); if (go && lessonOn()) goBack();
+  });
+  document.addEventListener('touchcancel', reset);
+  window.addEventListener('hashchange', reset);
+}
 
 // ---- 영상 (SWStudy 강의실과 같은 조작: 화면 한 번 = 정지/재생, 왼쪽·오른쪽 1/3 두 번 = 5초 이동) ----
 const fmt = t => { t = Math.floor(t || 0); return Math.floor(t / 60) + ':' + pad(t % 60); };
